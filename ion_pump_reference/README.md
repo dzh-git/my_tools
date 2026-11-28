@@ -2,14 +2,14 @@
 
 整理日期：2026-11-28
 
-> 本文归档此前对话中的查询结果。下列曲线估读值和原厂资料页码尚未在本次提交中重新核验；不可将其视为精确校准表、保护阈值或现场高压操作依据。使用前应核对泵铭牌、控制器固件版本及原厂手册。
+> 已核对 Agilent 产品页、泵手册原图及控制器技术规格、降压阈值和设备编号。曲线为人工读图重绘，不是原厂图像文件或控制器精确标定。使用前应核对实际固件版本、泵铭牌及原厂手册。
 
 ## 1. 设备信息
 
 | 参数 | P1 | P2 |
 |---|---|---|
 | Part Number | 9191210 | 9191115 |
-| 产品系列（此前查询） | VacIon Plus 40 | VacIon Plus 20 |
+| 产品系列 | VacIon Plus 40 | VacIon Plus 20 |
 | 额定抽速 | 40 L/s | 20 L/s |
 | 泵型 | Diode | Diode |
 | 永磁体 | 铁氧体 | 铁氧体 |
@@ -20,7 +20,7 @@
 
 ## 2. 控制器参数
 
-| 参数 | 此前查询值 |
+| 参数 | 原厂规格 |
 |---|---:|
 | 单通道最大输出功率 | 80 W |
 | 最大输出电压 | +7000 V |
@@ -55,7 +55,7 @@
 ### 2.1 FIXED 与 STEP 模式
 
 FIXED：固定设定电压，实际输出仍受电源功率限制。
-STEP：此前查询记录显示，启动先施加7 kV约5秒，随后根据工作电流及所选泵型进行调压。
+STEP：原厂 H.00 手册显示，启动先施加7 kV约5秒，随后根据工作电流及所选泵型进行调压。
 
 | 降压切换 | P1 | P2 |
 |---|---:|---:|
@@ -64,7 +64,7 @@ STEP：此前查询记录显示，启动先施加7 kV约5秒，随后根据工�
 | 泵型设置 | 75-55-40 Diode | 20 Diode |
 | Device Number | 9 | 10 |
 
-参考：4UHV User Manual，第174、176页，Table 3、Table 5（此前记录）。
+参考：4UHV User Manual，第174、176页，Table 3、Table 5（已核对 H.00 版）。
 上述仅为降压阈值，不应直接用作反向升压阈值。
 
 ## 3. 电流—真空压力关系
@@ -75,19 +75,28 @@ $$I_{ion}=K(U)p^n$$
 
 其中 I_ion 为正常抽气离子电流，p 为压力，U 为工作电压，K(U) 为泵型及电压相关系数，n 为经验指数，通常接近1但非恒定。
 
-- P1：此前查阅 VacIon Plus 40/55/75 手册 Figure 13（第60页），未确认分别对应3/5/7 kV的曲线。
-- P2：此前查阅 VacIon Plus 20 手册 Figure 36（第210页），记录了3/5/7 kV曲线。
+### 3.1 P1 — 9191210，VacIon Plus 40 Diode
 
-### 3.1 此前对话中的曲线估读记录
+![P1 电流—压力重绘图](figures/p1_current_pressure.svg)
 
-**重要：本表仅保留此前回答的近似数据，未重新核验原图、曲线标识和坐标单位，不得作为控制器内部换算算法或精确真空标定。** 高电流区域也不一定能维持设定电压。
+已核对原厂手册 87-900-105-01 (G)，2016-02，第60页 Figure 13。原图仅显示一条曲线，未标注对应电压；不能据此推断三档电压关系。[查看原厂图](https://www.agilent.com/cs/library/usermanuals/public/VacIon_Pumps_40_55_75_Manual.pdf#page=60)。
+
+### 3.2 P2 — 9191115，VacIon Plus 20 Diode
+
+![P2 电流—压力重绘图](figures/p2_current_pressure.svg)
+
+已核对原厂手册 87-900-106-01 J.00，2025-03，第210页 Figure 36。原图明确标注 7 kV、5 kV、3 kV，电压越高，同一压力下的典型电流越大。[查看原厂图](https://www.agilent.com/cs/library/usermanuals/public/VacIon%20Plus%2020%20pump.pdf#page=210)。
+
+### 3.3 人工读图数据
+
+原图横轴为压力（mbar），纵轴为电流（A），均为对数坐标。以下数值为本次重新读图后取整的参考值，SVG 使用相同数据并以双对数折线表示。仅展示 1e-8～1e-4 mbar 区间；高压大电流工况受到电源功率限制，实际不一定能维持指定电压。不得把这些点当作控制器内部换算数据。
 
 | 压力 (mbar) | P1 参考电流 | P2 3 kV | P2 5 kV | P2 7 kV |
 |---:|---:|---:|---:|---:|
-| 1e-8 | 1.3 μA | 0.8 μA | 1.0 μA | 1.3 μA |
-| 1e-7 | 17 μA | 10 μA | 13 μA | 16 μA |
-| 1e-6 | 240 μA | 120 μA | 150 μA | 200 μA |
-| 1e-5 | 3.3 mA | 1.6 mA | 2.0 mA | 2.6 mA |
+| 1e-8 | 1.4 μA | 0.9 μA | 1.2 μA | 1.5 μA |
+| 1e-7 | 20 μA | 11 μA | 15 μA | 19 μA |
+| 1e-6 | 240 μA | 120 μA | 160 μA | 200 μA |
+| 1e-5 | 3.0 mA | 1.5 mA | 2.0 mA | 2.5 mA |
 | 1e-4 | 45 mA | 20 mA | 27 mA | 36 mA |
 
 单位：1 mbar = 100 Pa；1 mA = 1000 μA。
@@ -120,17 +129,36 @@ $$I_{measured}=I_{ion}+I_{leakage}+I_{interference}$$
 
 压力与电流并非两项相互独立的测量结果。不要在高压带电时改接电缆或探头；涉及高压回路的测试应遵守原厂安全规程。
 
-## 6. 原厂资料入口（保留此前回答中的链接，未重新检查可访问性）
+## 6. 原厂资料与本地完整 PDF 下载（链接已核验）
 
 1. [VacIon Plus 40/55/75 User Manual](https://www.agilent.com/cs/library/usermanuals/public/VacIon_Pumps_40_55_75_Manual.pdf#page=60) — Figure 13。
 2. [VacIon Plus 20 User Manual](https://www.agilent.com/cs/library/usermanuals/public/VacIon%20Plus%2020%20pump.pdf#page=210) — Figure 36。
 3. [4UHV Ion Pump Controller User Manual](https://www.agilent.com/cs/library/usermanuals/public/4UHV%20Ion%20Pump%20Controller.pdf#page=164) — 输出特性、STEP 模式、泵型配置。
 4. [4UHV Ion Pump Controller Design to Optimize Pump Performance](https://www.agilent.com/cs/library/technicaloverviews/public/5991-8141EN.pdf) — 电压、电流、压力及漏电关系。
 
+### 6.1 下载完整原厂 PDF 文件
+
+仓库为公开仓库，原厂手册版权页明确限制未经授权的复制、再发布。这里不直接镜像完整 PDF 或原厂截图；已提供 [一键下载脚本](references/download_originals.py)，可从 Agilent 官网获取未修改的完整文件。
+
+在仓库根目录运行（Python 3，无需额外依赖）：
+
+```bash
+python ion_pump_reference/references/download_originals.py
+```
+
+下载目标：`ion_pump_reference/references/originals/`，包含以下四个完整 PDF：
+
+- VacIon_Plus_40_55_75_G_2016.pdf
+- VacIon_Plus_20_J_2025.pdf
+- 4UHV_Ion_Pump_Controller_H_2026.pdf
+- 4UHV_Technical_Overview_5991-8141EN.pdf
+
+脚本检查 PDF 文件头尾并输出 SHA-256；本次未实际运行下载脚本。官网文件可能更新，下载后请核对版本。该目录默认被 Git 忽略，避免误提交原厂版权材料。
+
 ## 7. 待核验
 
-- 核对两台泵的完整 Part Number 与实际泵型。
-- 核对原厂 PDF 链接、版本、图号、页码、曲线数据及单位。
+- 原厂产品页已确认 [P1 9191210](https://www.agilent.com/store/en_US/Prod-9191210/9191210) 和 [P2 9191115](https://www.agilent.com/store/ko_KR/Prod-9191115/9191115) 均为 Diode，仍需核对现场铭牌及控制器固件。
+- 如需精确数值，向原厂索取校准曲线或对原图进一步数字化。
 - 获取 P1 三档电压下的独立电流—压力曲线。
 - 核对控制器的升压/降压阈值、滞回机制与压力换算方式。
 - 使用实际测量及独立真空计确认微放电与压力跳变的关联。
