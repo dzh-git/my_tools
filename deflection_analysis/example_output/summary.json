@@ -1,0 +1,65 @@
+{
+  "solver": "linear_programming",
+  "sample_count": 181,
+  "sample_runs": [
+    {
+      "status": "infeasible",
+      "first_sample_mrad": -45.0,
+      "last_sample_mrad": -34.5,
+      "samples": 22
+    },
+    {
+      "status": "compensated_success",
+      "first_sample_mrad": -34.0,
+      "last_sample_mrad": -21.5,
+      "samples": 26
+    },
+    {
+      "status": "center_success",
+      "first_sample_mrad": -21.0,
+      "last_sample_mrad": -21.0,
+      "samples": 1
+    },
+    {
+      "status": "compensated_success",
+      "first_sample_mrad": -20.5,
+      "last_sample_mrad": -17.5,
+      "samples": 7
+    },
+    {
+      "status": "center_success",
+      "first_sample_mrad": -17.0,
+      "last_sample_mrad": 17.0,
+      "samples": 69
+    },
+    {
+      "status": "compensated_success",
+      "first_sample_mrad": 17.5,
+      "last_sample_mrad": 20.5,
+      "samples": 7
+    },
+    {
+      "status": "center_success",
+      "first_sample_mrad": 21.0,
+      "last_sample_mrad": 21.0,
+      "samples": 1
+    },
+    {
+      "status": "compensated_success",
+      "first_sample_mrad": 21.5,
+      "last_sample_mrad": 34.0,
+      "samples": 26
+    },
+    {
+      "status": "infeasible",
+      "first_sample_mrad": 34.5,
+      "last_sample_mrad": 45.0,
+      "samples": 22
+    }
+  ],
+  "counts": {
+    "infeasible": 44,
+    "compensated_success": 66,
+    "center_success": 71
+  }
+}
