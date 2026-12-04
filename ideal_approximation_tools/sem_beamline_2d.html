@@ -1,0 +1,1703 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SEM Beamline · 2D 电子束遮挡趋势模拟</title>
+<style>
+:root{color-scheme:dark;--bg:#080e17;--panel:#101b29;--panel2:#132133;--border:#243449;--muted:#8b9caf;--ink:#e9f2fd;--cyan:#53d8db;--teal:#2dbcae;--amber:#f3ad6b;--purple:#b5a2ff;--red:#ee7d80;--blue:#77aafc;--shadow:0 14px 50px rgba(0,0,0,.21)}
+*{box-sizing:border-box}html{font-family:Inter,"Segoe UI","PingFang SC","Microsoft Yahei",system-ui,sans-serif;background:var(--bg);color:var(--ink)}body{margin:0;min-width:320px;background:radial-gradient(ellipse at 65% -18%,rgba(58,142,184,.16),transparent 51%),var(--bg);font-size:13px}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}input,select{color:var(--ink)}.app{max-width:1740px;padding:24px clamp(12px,2.3vw,36px) 35px;margin:0 auto}.header{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:19px;flex-wrap:wrap}.eyebrow{color:var(--cyan);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:10px;margin:0 0 7px}.heading h1{font-size:clamp(23px,2.4vw,33px);margin:0;font-weight:750;letter-spacing:-.6px}.heading p{color:var(--muted);font-size:12px;margin:8px 0 0;line-height:1.65}.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.btn{border:1px solid #31465d;background:#162538;color:#dceafa;padding:10px 13px;border-radius:10px;font-weight:650;transition:background .15s,transform .15s}.btn:hover{background:#21364c}.btn:active{transform:scale(.98)}.btn.primary{background:#164f58;border-color:#297e83;color:#d7ffff}.btn.primary:hover{background:#1c626a}.btn.ghost{background:transparent}.layout{display:grid;grid-template-columns:308px minmax(0,1fr);gap:18px;align-items:start}.sidebar{display:flex;flex-direction:column;gap:14px}.panel{border:1px solid var(--border);background:linear-gradient(170deg,rgba(19,31,46,.97),rgba(13,23,35,.98));border-radius:17px;box-shadow:var(--shadow)}.panel-pad{padding:17px}.section-title{font-size:13px;font-weight:750;letter-spacing:.1px;margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px}.micro{font-size:10px;color:var(--muted);font-weight:500}.parameter{margin-top:15px}.parameter-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.parameter-head label{color:#becddd;font-size:12px}.parameter-head strong{font-variant-numeric:tabular-nums;color:var(--cyan);font-size:12px}.controlrow{display:flex;gap:11px;align-items:center}.controlrow input[type=range]{flex:1;min-width:0}.num{background:#0a1623;border:1px solid #30445b;border-radius:7px;padding:7px 8px;width:83px;text-align:right;font-variant-numeric:tabular-nums;font-size:12px}.number-unit{position:relative}.number-unit span{display:none}.parameter-hint{font-size:11px;line-height:1.6;color:var(--muted);margin-top:8px}.parameter-small{font-size:11px;color:#9baabb;margin-top:8px}.help-text{color:#9baebf;line-height:1.65;font-size:11px}.side-list{display:flex;flex-direction:column;gap:7px;margin-top:12px;max-height:310px;overflow:auto;padding-right:3px}.item{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#101d2c;color:#dae8f5;border:1px solid #26394c;padding:10px 11px;border-radius:10px;text-align:left}.item:hover{background:#192a3d}.item.active{background:#17323c;border-color:#358c95;box-shadow:inset 3px 0 var(--cyan)}.item-left{display:flex;align-items:center;gap:10px;min-width:0}.item-dot{width:7px;height:7px;border-radius:100%;background:var(--cyan);flex:none}.item-dot.aperture{background:var(--amber)}.item-dot.deflector{background:var(--purple)}.item-dot.lens{background:var(--blue)}.item-dot.sample{background:var(--teal)}.item-name{font-weight:670;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item-sub{font-size:10px;color:#91a7b9;margin-top:3px}.loss{font-size:11px;color:#efba84;white-space:nowrap;font-variant-numeric:tabular-nums}.loss.none{color:#7d9eab}.selected-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:2px}.selected-kind{font-size:10px;color:var(--muted);margin-top:4px}.remove{font-size:11px;border:none;background:transparent;color:#df9c9f;padding:5px}.remove:hover{text-decoration:underline}.add-toolbar{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}.add-toolbar button{flex:1;padding:8px 5px;min-width:0;background:#172b3a;border:1px dashed #426078;border-radius:9px;color:#b7d2df;font-size:11px}.add-toolbar button:hover{border-color:var(--cyan);color:#e4ffff}.main{min-width:0;display:flex;flex-direction:column;gap:14px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.metric{padding:15px 16px 14px}.metric .lab{color:#8ea7b9;font-size:11px}.metric .value{font-size:clamp(23px,2.7vw,32px);font-weight:720;letter-spacing:-1px;margin:9px 0 4px;font-variant-numeric:tabular-nums;line-height:1.1}.metric .foot{font-size:10.5px;color:#94a8b8;line-height:1.45}.value.teal{color:var(--cyan)}.value.amber{color:var(--amber)}.value.purple{color:#c1adff}.visual{overflow:hidden}.visual-head{padding:17px 18px 13px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}.visual-title{font-size:14px;font-weight:720}.visual-sub{font-size:11px;color:#97a9b8;margin-top:5px}.legend{display:flex;gap:15px;flex-wrap:wrap;color:#a5b7c7;font-size:10.5px}.swatch{width:17px;display:inline-block;height:3px;border-radius:3px;vertical-align:middle;margin-right:5px;background:var(--cyan)}.swatch.blocked{background:var(--amber)}.swatch.axis{background:#7289a1}.canvas-area{position:relative;background:linear-gradient(180deg,#0a1420,#0c1925);border-top:1px solid #1c3040;border-bottom:1px solid #1c3040}.canvas-area canvas{display:block;width:100%;height:460px;cursor:crosshair;touch-action:pan-y}.canvas-notice{position:absolute;top:12px;right:14px;background:#0b1827d9;color:#b4cadd;font-size:10.5px;padding:7px 9px;border:1px solid #24374a;border-radius:8px;pointer-events:none}.visual-foot{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;padding:13px 18px;color:#97adbe;font-size:11px;line-height:1.65}.pill{display:inline-flex;border:1px solid #31485c;border-radius:30px;padding:3px 8px;color:#b5cbdc;font-size:10px}.warning{display:none;margin:0 18px 15px;border:1px solid #77533c;background:#382920;color:#ffc99c;padding:10px 12px;border-radius:9px;font-size:11px;line-height:1.5}.warning.show{display:block}.results{display:grid;grid-template-columns:1.3fr .7fr;gap:14px}.result-list{padding:17px 18px}.result-info{font-size:11px;color:#90a6b7;margin-top:5px;line-height:1.5}.result-rows{margin-top:15px;display:flex;flex-direction:column;gap:12px}.result-row{display:grid;grid-template-columns:130px minmax(0,1fr) 114px;gap:10px;align-items:center}.result-row .n{font-size:11px;color:#bfcedd;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.result-row .n small{color:#6f879c;margin-left:4px}.bar{height:8px;border-radius:20px;background:#28394b;position:relative;overflow:hidden}.bar-fill{position:absolute;left:0;top:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#226e80,#47d5c9)}.bar-loss{position:absolute;right:0;top:0;height:100%;background:#9f6747;opacity:.9}.pcts{font-variant-numeric:tabular-nums;text-align:right;font-size:11px;color:#cbdfea}.pcts em{font-size:10px;color:#e7aa78;font-style:normal;margin-left:5px}.details{padding:17px 18px}.stat-line{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #233448;padding:11px 0;font-size:11px;color:#9fb3c5}.stat-line strong{color:#deecf8;font-variant-numeric:tabular-nums;text-align:right;font-size:12px}.details-note{margin-top:14px;font-size:11px;line-height:1.7;color:#9dafbe;background:#0c1a28;border:1px solid #20354a;border-radius:10px;padding:11px}.footer-note{font-size:11px;color:#839aaf;line-height:1.75;margin:3px 2px}.horizontal{height:1px;background:#22364a;margin:14px 0 10px}.inline{display:flex;align-items:center;gap:7px;justify-content:space-between}.check{display:flex;gap:7px;align-items:center;font-size:11px;color:#adbfcd}.check input{accent-color:#4ac8c2}.status{font-size:11px;color:#a7cfda}.kbd{border:1px solid #40556a;padding:2px 5px;border-radius:4px;font-size:10px;color:#b0c5d8}@media(max-width:1100px){.layout{grid-template-columns:275px minmax(0,1fr)}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.results{grid-template-columns:1fr}}@media(max-width:740px){.app{padding:15px 11px 25px}.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr;align-items:start}.sidebar .selection{grid-column:1/-1}.main{min-width:0}.canvas-area canvas{height:390px}.result-row{grid-template-columns:105px minmax(0,1fr) 92px}.visual-head{padding:13px}.visual-foot{padding:12px}.canvas-notice{display:none}}@media(max-width:480px){.sidebar{grid-template-columns:1fr}.sidebar .selection{grid-column:auto}.metric{padding:12px}.metric .value{font-size:24px}.legend{gap:9px}.result-row{grid-template-columns:95px minmax(0,1fr) 88px;gap:6px}.result-list,.details{padding:15px 12px}}
+input[type=range]{accent-color:#52d5d3;cursor:pointer}::selection{background:#216e73;color:#fff}
+.beam-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:13px}.beam-card{padding:13px;border:1px solid #2c4055;border-radius:11px;background:#102031}.beam-card .beam-name{display:flex;gap:8px;align-items:center;font-weight:700}.beam-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}.beam-card .beam-number{font-size:23px;font-weight:730;letter-spacing:-.7px;margin:9px 0 6px}.beam-card .beam-extra{font-size:11px;line-height:1.5;color:#a1b4c5}.beam-progress{height:6px;border-radius:6px;background:#304154;margin-top:11px;overflow:hidden}.beam-progress span{display:block;height:100%;border-radius:6px}.swatch.beam-a{background:#53d8db}.swatch.beam-b{background:#8cb3ff}.swatch.beam-c{background:#d3a8ff}.result-split{display:block;color:#829aaf;font-size:9px;white-space:nowrap;margin-top:4px}.result-row .n{display:block}.beam-hint{margin-top:9px;color:#94aabd;font-size:11px;line-height:1.6}
+@media(max-width:520px){.beam-cards{grid-template-columns:1fr}.beam-card{padding:11px}.beam-card .beam-number{margin:4px 0;font-size:21px}}
+.side-list .item{display:block;flex:none;padding:7px 9px}
+.item-heading{display:flex;align-items:center;gap:7px}
+.item-heading [hidden]{display:none}
+.item-select{display:flex;flex:1;min-width:0;justify-content:space-between;align-items:center;gap:8px;padding:2px 0;border:0;background:transparent;color:inherit;text-align:left}
+.item-rename{flex:none;padding:3px 5px;border:1px solid #30445b;border-radius:5px;background:transparent;color:#b8d0e1;font-size:10px}
+.item-rename:hover{border-color:var(--cyan);color:var(--ink)}
+.item-heading .item-name-input{width:100%;padding:3px 6px;text-align:left}
+.item-position{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:5px}
+.item-position label{display:flex;align-items:center;gap:5px;min-width:0;color:#a5b7c7;font-size:11px}
+.item-position .num{width:100%;min-width:0;padding:4px 5px}
+.aperture-mode{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#becddd;font-size:12px}
+.aperture-mode select{width:auto;text-align:left}
+.legend .check{color:inherit;cursor:pointer}
+.legend .check input{margin:0}
+.landing-legend{margin:12px 0 8px}
+.landing-legend .landing-dot{display:inline-block;position:static;margin-right:5px;transform:none;vertical-align:middle}
+.landing-row{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(170px,30%);gap:6px 14px;align-items:center;padding:8px 0;border-top:1px solid #233448}
+.landing-name{color:var(--beam-color);font-weight:700}
+.landing-track{position:relative;height:22px;background:linear-gradient(#31465d,#31465d) center/100% 1px no-repeat}
+.landing-track::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed #607b92}
+.landing-dot,.landing-link{position:absolute;top:50%}
+.landing-dot{width:15px;height:15px;border:1px solid #e0edf6;border-radius:50%;transform:translate(-50%,-50%)}
+.landing-dot.target{left:50%}
+.landing-dot.actual{width:8px;height:8px;border:0;background:var(--beam-color,#53d8db)}
+.landing-link{height:2px;background:var(--beam-color);transform:translateY(-50%)}
+.landing-value{font-variant-numeric:tabular-nums}
+.landing-value strong{font-size:12px}
+.landing-value small{display:block;margin-top:3px;color:var(--muted);font-size:10px}
+.landing-ticks{grid-column:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.landing-ticks span:first-child{text-align:left}
+.landing-ticks span:last-child{text-align:right}
+.view-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:0 18px 12px}
+.view-toolbar button{padding:5px 8px;background:#101d2c;color:#c0d3e3;border:1px solid #31465d;border-radius:6px;font-size:11px}
+.view-toolbar button[aria-pressed="true"]{background:#173f49;border-color:#388f97;color:#defbfc}
+#addEndpoints[hidden],#clippingAxis[hidden]{display:none}
+#beamCanvas[data-mode="box"],#beamCanvas[data-mode="pan"]{touch-action:none}
+#beamCanvas[data-mode="pan"]{cursor:grab}
+#beamCanvas[data-mode="pan"]:active{cursor:grabbing}
+.swatch.sample-in{background:#60dbb7}
+.swatch.sample-out{background:#ff91a7}
+.sample-track{height:37px;background:#0b1724;border-bottom:1px solid #31465d}
+.sample-window{position:absolute;inset-block:0;background:#60dbb723;border-inline:1px solid #60dbb791}
+.sample-bin{position:absolute;bottom:0;background:#60dbb7;min-width:1px}
+.sample-bin.outside{background:#ff91a7}
+.sample-track::before{display:none}
+#sampleWindowEdges{margin:8px 0 0}
+.profile-controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0}
+.profile-controls label{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.profile-controls select,.profile-controls .num,.profile-controls .btn{padding:5px 7px;font-size:11px}
+.profile-controls select{width:auto;text-align:left}
+.profile-controls .check input{margin:0}
+.profile-reference{height:0;background:none;border-top:2px dashed #bcc6d0}
+#profileCanvas{display:block;width:100%;height:206px;background:#0b1724;border:1px solid #233448;border-radius:8px;touch-action:pan-y;cursor:grab}
+#profileCanvas:active{cursor:grabbing}
+#profileDetail[hidden]{display:none}
+.beam-cards.many-beams,#clippingRows.many-beams,#landingRows.many-beams{max-height:290px;overflow:auto}
+.beam-toggle-list{display:flex;flex-wrap:wrap;gap:6px 12px;max-height:85px;overflow:auto}
+.result-split{display:flex;gap:2px 7px;flex-wrap:wrap;white-space:normal}
+.swatch.crossing{background:#e9e477}
+.crossing-report{margin:0 18px 14px;padding:11px 12px;border:1px solid #3f4842;border-radius:8px;background:#101d28}
+.crossing-report h3{margin:0 0 6px;font-size:12px}
+.crossing-report p{margin:0;color:#bccdda;font-size:11px}
+.crossing-report table{width:100%;margin-top:8px;border-collapse:collapse;font-size:11px;text-align:left}
+.crossing-report th,.crossing-report td{padding:5px 6px;border-top:1px solid #26394a}
+.crossing-report th:last-child,.crossing-report td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.landing-row{grid-template-columns:36px minmax(0,1fr)}.landing-value{grid-column:2}}
+
+/* Interactive tuning workspace */
+@media(min-width:741px){
+ .sidebar{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;scrollbar-width:thin;padding-bottom:8px}
+ .canvas-area canvas{height:clamp(280px,40vh,460px)}
+}
+.quick-deflectors .quick-row{border-top:1px solid var(--border);padding:9px 0 3px}
+.quick-deflectors .quick-row:first-child{border-top:0}
+.quick-row .parameter{margin-top:8px}
+.quick-row .quick-title{color:var(--purple);font-weight:700;font-size:12px;overflow-wrap:anywhere}
+.quick-row .quick-voltage{color:var(--muted);font-size:11px;margin-top:5px}
+#beamCanvas[data-mode="measure"]{cursor:crosshair;touch-action:none}
+#measureReadout{font-variant-numeric:tabular-nums;color:#ffe5a5;line-height:1.5}
+#sampleIntensityCanvas{display:block;width:100%;height:180px;background:#08121e;border:1px solid #26394c;border-radius:8px}
+.intensity-controls{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin:8px 0}
+.intensity-controls label{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:11px}
+.intensity-controls .btn{padding:5px 8px;font-size:11px}
+.intensity-controls .num{width:92px;padding:5px}
+@media(max-width:740px){.sidebar .quick-deflectors{grid-column:1/-1}.canvas-area canvas{height:340px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="heading"><div class="eyebrow">Electron optics / Interactive sandbox</div><h1>SEM 电子束路径 · 二维遮挡模拟</h1><p>观察装配偏移与偏转角度如何改变电子束轨迹、各级遮挡位置和最终透过率。</p></div>
+    <div class="header-actions"><span class="pill">单文件 · 纯本地运行</span><button type="button" class="btn" id="saveBtn">保存当前配置</button><button type="button" class="btn ghost" id="loadBtn">加载配置</button><input type="file" accept=".json,application/json" id="configFile" hidden /><button type="button" class="btn ghost" id="zeroBtn">全部归零对中</button><button type="button" class="btn primary" id="resetBtn">恢复默认配置</button></div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <section class="panel panel-pad quick-deflectors"><div class="section-title">实时偏转调节 <span class="micro">TUNING</span></div><div class="parameter-hint">所有偏转器的角度可直接调节，无需切换器件；与详细参数同步。</div><div id="quickDeflectors"></div></section>
+      <section class="panel panel-pad"><div class="section-title">电子束初始分布 <span class="micro">SOURCE</span></div>
+        <div id="sourceControls"></div><div class="parameter-hint">各束为等间距的独立高斯束，沿 +Z 方向平行发射。角度 σ 为 0 时，各粒子的初始方向也平行。</div>
+      </section>
+      <section class="panel panel-pad"><div class="section-title">器件列表 <span class="micro" id="countLabel"></span></div><div class="parameter-hint">输入实际 X / Z 坐标（mm），按回车或离开输入框后更新。</div><div class="side-list" id="elementList"></div>
+        <div class="add-toolbar"><button data-add="aperture">＋ 光阑</button><button data-add="deflector">＋ 偏转器</button><button data-add="lens">＋ 透镜</button></div>
+        <div class="add-toolbar" id="addEndpoints" hidden><button data-add="source">＋ 电子源</button><button data-add="sample">＋ 样品面</button></div>
+      </section>
+      <section class="panel panel-pad selection"><div class="selected-head"><div><div class="section-title" id="selectedTitle">选择器件</div><div class="selected-kind" id="selectedKind"></div></div><button class="remove" id="removeBtn" hidden>删除器件</button></div><div id="selectedControls"></div></section>
+    </aside>
+    <main class="main">
+      <section class="panel visual">
+        <div class="visual-head"><div><div class="visual-title">电子束纵向截面（X–Z）</div><div class="visual-sub">Z 为传播轴（→），X 为横向位置（↑）。勾选要显示的束，统计包含全部发射束。</div></div>
+          <div class="legend" role="group" aria-label="画布束显示">
+            <div class="beam-toggle-list" id="beamViewList"></div>
+            <span><i class="swatch blocked"></i>被拦截电子</span><span><i class="swatch axis"></i>设计轴线</span>
+            <span><i class="swatch sample-out"></i>样品窗口外</span>
+            <span id="crossingLegend" hidden><i class="swatch crossing"></i>跨孔点及后续轨迹</span>
+          </div>
+        </div>
+        <div class="view-toolbar" role="group" aria-label="画布视图">
+          <button type="button" data-view-mode="edit" aria-pressed="true">移动器件</button>
+          <button type="button" data-view-mode="box" aria-pressed="false">框选放大</button>
+          <button type="button" data-view-mode="pan" aria-pressed="false">平移视图</button>
+          <button type="button" id="fitView">恢复全图</button>
+          <button type="button" data-view-mode="measure" aria-pressed="false">两点测距</button>
+          <button type="button" id="clearMeasure">清除测距</button>
+          <label class="check" title="允许粒子通过其实际进入的孔"><input type="checkbox" id="crossHoleMode">跨孔追迹</label>
+        </div>
+        <div class="canvas-area"><canvas id="beamCanvas" data-mode="edit" aria-label="二维电子束轨迹与器件遮挡示意图"></canvas></div>
+        <div class="visual-foot"><span id="viewHint">点击器件选中，拖动改变 X / Z 偏移。滚轮可缩放。</span><span id="measureReadout" aria-live="polite"></span><span class="status" id="rayStatus">—</span></div>
+        <div class="warning" id="geometryWarning"></div>
+        <section class="crossing-report" id="crossingReport" hidden aria-labelledby="crossingTitle">
+          <h3 id="crossingTitle">跨孔串扰</h3>
+          <p id="crossingSummary"></p>
+          
+        </section>
+      </section>
+      <section class="panel panel-pad" id="sampleIntensity">
+        <div class="section-title">样品面实时强度图 <span class="micro">SAMPLE INTENSITY · X</span></div>
+        <div class="intensity-controls">
+          <label>中心 X（相对样品，mm）<input id="intensityCenter" type="number" step="any" class="num" value="0"></label>
+          <label>视野宽度（mm）<input id="intensitySpan" type="number" step="any" min="0.000002" class="num"></label>
+          <button type="button" class="btn" id="intensityZoomIn">放大 2×</button>
+          <button type="button" class="btn" id="intensityZoomOut">缩小 2×</button>
+          <button type="button" class="btn" id="intensityFit">适配样品</button>
+        </div>
+        <canvas id="sampleIntensityCanvas" aria-label="样品面实际接收电子的横向强度带及线密度曲线"></canvas>
+        <div class="result-info" id="intensityStatus" aria-live="off"></div>
+        <div class="result-info">所有束叠加，仅统计样品有效窗口内的实际到达粒子（包括跨孔后到达）。上方亮带按当前视野峰值归一化，下方为占全部发射粒子的线密度（%/mm）。模型无 Y 坐标，亮带高度仅用于显示。</div>
+      </section>
+      <section class="metrics">
+        <div class="panel metric"><div class="lab">通过全部中间器件</div><div class="value teal" id="passRate">—</div><div class="foot" id="passFoot">到达样品面的电子比例</div></div>
+        <div class="panel metric"><div class="lab">累计被拦截</div><div class="value amber" id="blockedRate">—</div><div class="foot" id="blockFoot">所有器件合计阻挡</div></div>
+        <div class="panel metric"><div class="lab">最大损失器件</div><div class="value purple" id="worstName" style="font-size:19px;letter-spacing:-.3px;margin-top:14px">—</div><div class="foot" id="worstFoot">—</div></div>
+        <div class="panel metric"><div class="lab">落入样品有效区</div><div class="value" id="onSample">—</div><div class="foot" id="sampleFoot">占发射总电子数</div></div>
+      </section>
+      <section class="panel panel-pad"><div class="section-title">逐束统计 <span class="micro" id="beamCountLabel"></span></div><div class="beam-hint">各束等权重，使用相同的束宽和角度分布。颜色与轨迹对应。</div><div class="beam-cards" id="beamCards"></div></section>
+      <section class="panel panel-pad" id="sampleClipping" aria-labelledby="sampleClippingTitle">
+        <h2 class="section-title" id="sampleClippingTitle">样品面束流截断</h2>
+        <div class="result-info" id="sampleWindowEdges"></div>
+        <div class="legend landing-legend">
+          <span><i class="swatch sample-in"></i>落在窗口内</span>
+          <span><i class="swatch sample-out"></i>落在窗口外</span>
+        </div>
+        <div id="clippingRows"></div>
+        <div class="landing-row" id="clippingAxis"><div class="landing-ticks" id="clippingTicks"></div></div>
+        <div class="horizontal"></div>
+        <h3 class="section-title">单束 X 向分布</h3>
+        <div id="profileDetail">
+          <div class="profile-controls">
+            <label>选择电子束 <select id="profileBeam" class="num"></select></label>
+            <button type="button" class="btn" id="profileZoomIn">放大 2×</button>
+            <button type="button" class="btn" id="profileZoomOut">缩小 2×</button>
+            <button type="button" class="btn" id="profileFit">适配束宽</button>
+            <label>视野宽度 <input type="number" id="profileSpan" class="num" min="2" step="any"> nm</label>
+            <label class="check" title="同一批粒子关闭上游孔径拦截后重新追迹"><input type="checkbox" id="profileReference" checked>显示无遮挡参考</label>
+          </div>
+          <div class="legend landing-legend">
+            <span><i class="swatch sample-in"></i>实际 · 窗口内</span>
+            <span><i class="swatch sample-out"></i>实际 · 窗口外</span>
+            <span><i class="swatch profile-reference"></i>无遮挡参考</span>
+            <span id="profileCrossingLegend" hidden><i class="swatch crossing"></i>跨孔后到达</span>
+          </div>
+          <canvas id="profileCanvas" aria-label="单束在样品面处的实际分布与无遮挡参考"></canvas>
+          <div class="result-info" id="profileStatus"></div>
+          <div class="result-info">滚轮缩放，拖动可平移。纵轴为每个分箱占本束发射粒子的百分比。</div>
+        </div>
+      </section>
+      <section class="panel panel-pad" id="sampleLanding" aria-labelledby="landingTitle">
+        <h2 class="section-title" id="landingTitle">样品面落点偏差</h2>
+        <div class="result-info">目标点以样品为中心，按束间距等间距布置。实际落点为每束到达样品面的粒子质心，正偏差表示沿 +X 偏移。</div>
+        <div class="legend landing-legend">
+          <span><i class="landing-dot target" aria-hidden="true"></i>目标落点</span>
+          <span><i class="landing-dot actual" aria-hidden="true"></i>实际落点</span>
+        </div>
+        <div id="landingRows"></div>
+        <div class="landing-row"><div class="landing-ticks" id="landingTicks"></div></div>
+      </section>
+      <section class="results">
+        <section class="panel result-list"><div class="section-title">逐器件束流传输 <span class="micro">TRANSMISSION</span></div><div class="result-info">按器件入口 Z 排列，损失计入首次拦截该粒子的器件。绿色表示累计透过率，橙色表示该器件的拦截比例。</div><div class="result-rows" id="resultRows"></div></section>
+        <section class="panel details"><div class="section-title">结果解读 <span class="micro">SUMMARY</span></div>
+          <div class="stat-line"><span>理想对中、零偏转透过率</span><strong id="baseline">—</strong></div>
+          <div class="stat-line"><span>与参考工况的变化</span><strong id="deltaRate">—</strong></div>
+          <div class="stat-line"><span>样品面有效区内电子数</span><strong id="hitCount">—</strong></div>
+          <div class="stat-line"><span>到达样品面束流横向分布</span><strong id="spanWidth">—</strong></div>
+          <div class="details-note" id="interpret">修改任意光阑的横向偏移或偏转器角度，观察遮挡损失如何变化。</div>
+        </section>
+      </section>
+      <div class="footer-note">计算假设：各束初始中心线平行，经过透镜、偏转器后方向可能改变；无空间电荷作用、无散射、无能散、无像差。硬件遮挡视为刚性边界，电子一旦碰壁即被移除。统计值依赖二维源分布、角分布和当前设定的通光孔径，适合快速判断趋势。</div>
+    </main>
+  </div>
+</div>
+<script>
+(() => {
+  'use strict';
+  const DEFAULT_DEFLECTOR_DRIVE={sensitivity_mrad_per_v:1,voltage_limit_v:100,voltage_v:0};
+  const DEFAULTS = [
+    {id:'src',name:'电子束源',type:'source',z:0,dx:0,dz:0},
+    {id:'gun',name:'枪区光阑',type:'aperture',z:20,dx:0,dz:0,diameter:1.50,thickness:0},
+    {id:'cl',name:'聚光镜 CL',type:'lens',z:58,dx:0,dz:0,channels:'array',diameter:.48,f:95},
+    {id:'ca',name:'CL 光阑',type:'aperture',z:88,dx:0,dz:0,channels:'array',diameter:.45,thickness:0},
+    {id:'def',name:'偏转器 DEF',type:'deflector',z:130,dx:0,dz:0,diameter:3.00,length:24,...DEFAULT_DEFLECTOR_DRIVE},
+    // In the default layout, the PL images the CL focus 25 mm upstream onto the sample 52 mm downstream.
+    {id:'ol',name:'投影镜 PL',type:'lens',z:178,dx:0,dz:0,channels:'array',diameter:.48,f:16.88},
+    {id:'oa',name:'PL 光阑',type:'aperture',z:197,dx:0,dz:0,channels:'array',diameter:.45,thickness:0},
+    {id:'sample',name:'样品面',type:'sample',z:230,dx:0,dz:0,width:3.00},
+  ];
+  const TYPE = {source:'电子源',aperture:'实体光阑',lens:'薄透镜（含机械通孔）',deflector:'均匀偏转器（含机械通孔）',sample:'观测样品面'};
+  const DEFAULT_SETTINGS={beamCount:3,fwhm:.22,divergence:0,beamPitch:.55,particles:1500,showBeams:[true,true,true],allowCrossHole:false};
+  const MAX_BEAM_COUNT=26;
+  const BEAM_LABELS='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const UM_PER_MM=1000,FWHM_MIN_UM=.1,FWHM_MAX_UM=900,FWHM_LEGACY_MAX_MM=2;
+  const MRAD_PER_DEGREE=Math.PI*1000/180,DEFLECTION_LIMIT_DEG=5,DEFLECTION_LIMIT_MRAD=DEFLECTION_LIMIT_DEG*MRAD_PER_DEGREE;
+  const MAX_DRAWN_PARTICLES_PER_BEAM=230;
+  const EXTRA_CROSSING_PATHS_PER_BEAM=40;
+  const X_MIN=-5,X_MAX=5,Z_MIN=-50,Z_MAX=600,DZ_MIN=-30,DZ_MAX=30;
+  const DIAMETER_MIN=.02,DIAMETER_MAX=30,DEFLECTOR_MAX_LENGTH=120,APERTURE_MAX_THICKNESS=120,FOCAL_MIN=.1,FOCAL_MAX=400;
+  let elements=structuredClone(DEFAULTS),settings=structuredClone(DEFAULT_SETTINGS),selected='ca',customCounter=0,latest=null;
+  let scene=null,dragging=null,view=null,viewMode='edit';
+  let measurePoints=[],measurePreview=null,intensityView=null;
+  let quickEntries=[];
+  const $=s=>document.querySelector(s),elById=id=>elements.find(e=>e.id===id);
+  const fmt=(v,d=2)=>Number.isFinite(v)?Number(v).toFixed(d):'—';
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const deflectionMrad=e=>e.sensitivity_mrad_per_v*e.voltage_v;
+  const halton=(index,base)=>{let f=1,r=0;while(index>0){f/=base;r+=f*(index%base);index=Math.floor(index/base)}return r;};
+  const normals=Array.from({length:6000},(_,i)=>{const a=Math.max(halton(i+1,2),1e-9),b=halton(i+1,3);const rad=Math.sqrt(-2*Math.log(a));return [rad*Math.cos(2*Math.PI*b),rad*Math.sin(2*Math.PI*b)];});
+  function beamOffsets(){
+    const {beamCount,beamPitch}=settings;
+    return Array.from({length:beamCount},(_,i)=>(i-(beamCount-1)/2)*beamPitch);
+  }
+  const hasHoleArray=e=>e.channels==='array'||e.channels===3;
+  function positioned(arr=elements){
+    const offsets=beamOffsets();
+    return arr.map(e=>{
+      const arrayHoles=hasHoleArray(e);
+      const centers=arrayHoles||e.type==='source'?offsets.map(offset=>e.dx+offset):[e.dx];
+      const diameter=arrayHoles&&offsets.length>1?Math.min(e.diameter,settings.beamPitch):e.diameter;
+      const az=e.z+e.dz;
+      const extent=e.type==='deflector'?e.length:e.type==='aperture'?(e.thickness??0):0;
+      return {...e,az,ax:e.dx,entrance:az-extent/2,exit:az+extent/2,centers,arrayHoles,radius:(diameter||0)/2};
+    });
+  }
+  const BEAM_COLORS=Array.from({length:MAX_BEAM_COUNT},(_,i)=>
+    ['#53d8db','#8cb3ff','#d3a8ff'][i]??'hsl('+((i-3)*137.508%360)+' 74% 72%)');
+  function buildStages(arr,startZ,endZ){
+    const devices=arr.filter(e=>e.type!=='source'&&e.type!=='sample');
+    const mid=[];
+    const positions=new Set([startZ,endZ]);
+    let partialField=false,partialAperture=false;
+    for(const e of devices){
+      const {entrance,exit}=e;
+      if(exit<startZ||entrance>endZ)continue;
+      const left=Math.max(startZ,entrance),right=Math.min(endZ,exit);
+      if(left!==entrance||right!==exit){
+        if(e.type==='deflector')partialField=true;
+        if(e.type==='aperture')partialAperture=true;
+      }
+      mid.push({...e,left,right});
+      positions.add(left);
+      positions.add(right);
+    }
+    mid.sort((a,b)=>a.left-b.left||a.az-b.az);
+    const ordered=[...positions].sort((a,b)=>a-b);
+    const stages=ordered.map((z,i)=>{
+      const next=ordered[i+1]??z;
+      const stops=[];
+      // Close an existing bore before testing new devices at the same Z.
+      for(const e of mid)if(e.type==='aperture'&&e.right===z&&e.left<z)stops.push({e,leaving:true});
+      for(const e of mid)if(e.left===z&&(e.type!=='deflector'||e.left===e.right))stops.push({e,leaving:false});
+      const walls=mid.filter(e=>e.left<=z&&e.right>z);
+      const acceleration=walls.reduce((sum,e)=>e.type==='deflector'?sum+deflectionMrad(e)/1000/e.length:sum,0);
+      return {stops,walls,acceleration,length:next-z,z};
+    });
+    return {
+      mid,stages,
+      flags:{
+        partialField,partialAperture,
+        misorder:devices.some((e,i)=>i>0&&e.az<devices[i-1].az),
+        srcAfter:devices.some(e=>e.exit<startZ),
+        sampleBefore:devices.some(e=>e.entrance>endZ)
+      }
+    };
+  }
+  function firstWallHit(walls,apertureChannels,x,slope,acceleration,length){
+    if(!walls.length)return null;
+    const at=z=>x+slope*z+.5*acceleration*z*z;
+    const turn=acceleration===0?NaN:-slope/acceleration;
+    const probes=turn>0&&turn<length?[turn,length]:[length];
+    let hit=null;
+    for(const wall of walls){
+      const center=wall.type==='aperture'?wall.centers[apertureChannels.get(wall.id)]:wall.ax;
+      const outside=z=>Math.abs(at(z)-center)>wall.radius;
+      if(outside(0))return {wall,distance:0};
+      let low=0;
+      for(const probe of probes){
+        if(outside(probe)){
+          let high=probe;
+          for(let k=0;k<28;k++){
+            const middle=(low+high)/2;
+            if(outside(middle))high=middle;
+            else low=middle;
+          }
+          if(!hit||high<hit.distance)hit={wall,distance:high};
+          break;
+        }
+        low=probe;
+      }
+    }
+    return hit;
+  }
+  function trace(arr=positioned(),needPaths=true,{ignoreClipping=false}={}){
+    const src=arr.find(e=>e.type==='source'),sam=arr.find(e=>e.type==='sample');
+    const losses=Object.fromEntries(arr.map(e=>[e.id,0]));
+    if(!src||!sam||sam.az<src.az){
+      const problem=!src||!sam?'添加电子源和样品面后开始追迹。':'样品面 Z 必须大于或等于电子源 Z。';
+      return {problem,losses,N:0,paths:[]};
+    }
+    const {mid,stages,flags}=buildStages(arr,src.az,sam.az);
+    const offsets=beamOffsets(),beamCount=offsets.length;
+    const perBeam=Math.round(settings.particles),N=perBeam*beamCount,paths=[],passed=[];
+    const drawLimit=Math.min(MAX_DRAWN_PARTICLES_PER_BEAM,Math.floor(2400/beamCount));
+    const extraLimit=Math.min(EXTRA_CROSSING_PATHS_PER_BEAM,Math.floor(480/beamCount));
+    const allowCrossHole=settings.allowCrossHole;
+    const recordCrossings=allowCrossHole&&needPaths&&!ignoreClipping;
+    const routes=new Map(),apertureChannels=new Map();
+    const beams=offsets.map((offset,i)=>({
+      id:i,name:BEAM_LABELS[i]+' 束',offset,N:perBeam,
+      countSurvive:0,countSample:0,losses:{...losses},passed:[]
+    }));
+    const xSig=settings.fwhm/2.354820045;
+    const sampleMin=sam.ax-sam.width/2,sampleMax=sam.ax+sam.width/2;
+    let countSurvive=0,countSample=0,countCrossed=0,countCrossedAtSample=0;
+    for(const beam of beams){
+      if(recordCrossings)beam.crossedArrivals=[];
+      let extraPaths=0;
+      for(let i=0;i<perBeam;i++){
+        if(apertureChannels.size)apertureChannels.clear();
+        let x=src.ax+beam.offset+normals[i][0]*xSig,slope=normals[i][1]*settings.divergence*.001;
+        // A consecutive prefix preserves the Halton coverage. Fixed strides can pick a single angular sector.
+        let savedPath=needPaths&&i<drawLimit?[[src.az,x]]:null;
+        let rejected=null,sampleMiss=false,crossed=false,markers=null;
+        for(const {stops,walls,acceleration,length,z} of stages){
+          for(const {e,leaving} of stops){
+            if(ignoreClipping&&e.type!=='lens')continue;
+            const nominal=e.arrayHoles?beam.id:0;
+            let channel=nominal;
+            if(leaving){
+              channel=apertureChannels.get(e.id);
+              apertureChannels.delete(e.id);
+            }else{
+              if(allowCrossHole&&e.arrayHoles&&Math.abs(x-e.centers[nominal])>e.radius){
+                const actual=clamp(Math.round((x-e.centers[0])/settings.beamPitch),0,beamCount-1);
+                if(Math.abs(x-e.centers[actual])<=e.radius)channel=actual;
+              }
+              const height=x-e.centers[channel];
+              if(!ignoreClipping&&Math.abs(height)>e.radius){rejected=e;break;}
+              if(e.type==='lens')slope-=height/e.f;
+              if(e.type==='aperture'&&e.left<e.right){
+                apertureChannels.set(e.id,channel);
+                continue;
+              }
+            }
+            if(recordCrossings&&channel!==nominal){
+              crossed=true;
+              let deviceRoutes=routes.get(e.id);
+              if(!deviceRoutes){deviceRoutes=new Map();routes.set(e.id,deviceRoutes);}
+              const direction=beam.id*beamCount+channel;
+              let route=deviceRoutes.get(direction);
+              const first=!route;
+              if(first){route={from:beam.id,to:channel,count:0};deviceRoutes.set(direction,route);}
+              route.count++;
+              // Show at least the first particle of every route, even outside the usual display sample.
+              if(!savedPath&&(first||extraPaths<extraLimit)){
+                savedPath=[[z,x]];
+                extraPaths++;
+              }
+              if(savedPath)(markers??=[]).push(savedPath.length-1);
+            }
+          }
+          if(rejected||length===0)break;
+          const hit=ignoreClipping?null:firstWallHit(walls,apertureChannels,x,slope,acceleration,length);
+          const distance=hit?hit.distance:length;
+          const control=x+slope*distance/2;
+          x+=slope*distance+.5*acceleration*distance*distance;
+          if(savedPath&&distance>0)savedPath.push(acceleration===0?[z+distance,x]:[z+distance,x,control]);
+          if(hit){rejected=hit.wall;break;}
+          slope+=acceleration*length;
+        }
+        if(rejected){
+          losses[rejected.id]++;
+          beam.losses[rejected.id]++;
+        }else{
+          countSurvive++;
+          beam.countSurvive++;
+          beam.passed.push(x);
+          passed.push(x);
+          if(crossed){countCrossedAtSample++;beam.crossedArrivals.push(x);}
+          sampleMiss=x<sampleMin||x>sampleMax;
+          if(!sampleMiss){countSample++;beam.countSample++;}
+        }
+        if(crossed)countCrossed++;
+        if(savedPath)paths.push({p:savedPath,blocked:!!rejected,by:rejected?.id||null,beam:beam.id,sampleMiss,markers});
+      }
+    }
+    passed.sort((a,b)=>a-b);
+    const q=f=>passed.length?passed[Math.floor((passed.length-1)*f)]:NaN;
+    for(const beam of beams){
+      beam.centroid=beam.passed.length?beam.passed.reduce((a,b)=>a+b,0)/beam.passed.length:NaN;
+      if(!needPaths&&!ignoreClipping)delete beam.passed;
+    }
+    return {N,perBeam,beams,countSurvive,countSample,countCrossed,countCrossedAtSample,routes,losses,mid,paths,sampleMin,sampleMax,interdecile:q(.90)-q(.10),flags};
+  }
+  function reset(){
+    elements=structuredClone(DEFAULTS);
+    settings=structuredClone(DEFAULT_SETTINGS);
+    selected='ca';
+    customCounter=0;
+    view=null;
+    clearMeasurement();intensityView=null;
+    resetProfile();
+    setViewMode('edit');
+    renderAll(true);
+  }
+  function resetOffsets(){for(const e of elements){e.dx=0;e.dz=0;if(e.type==='deflector')e.voltage_v=0;}renderAll(true);}
+  function addElement(type){
+    const sample=elById('sample'),src=elById('src');
+    if(type==='source'||type==='sample'){
+      if(type==='source'?src:sample)return;
+      const endpoint=structuredClone(DEFAULTS.find(e=>e.type===type));
+      elements.push(endpoint);
+      selected=endpoint.id;
+    }else{
+      const lastZ=Math.max(src?src.z+src.dz:0,...elements.filter(e=>e.type!=='sample').map(e=>e.z+e.dz));
+      const endZ=sample?sample.z+sample.dz:lastZ+40;
+      const z=clamp(endZ-lastZ>4?(lastZ+endZ)/2:endZ-10,Z_MIN,Z_MAX);
+      customCounter++;
+      const name={aperture:'自定义光阑',deflector:'自定义偏转器',lens:'自定义透镜'}[type];
+      const e={id:'custom'+customCounter,name:name+' '+customCounter,type,z,dx:0,dz:0,diameter:type==='aperture'?1.6:3.2};
+      if(type==='aperture')e.thickness=0;
+      if(type==='deflector')Object.assign(e,{length:16,...DEFAULT_DEFLECTOR_DRIVE});
+      if(type==='lens')e.f=95;
+      const sampleIndex=elements.indexOf(sample);
+      elements.splice(sampleIndex<0?elements.length:sampleIndex,0,e);
+      selected=e.id;
+    }
+    renderAll(true);
+  }
+  function removeElement(){
+    const ordered=positioned().sort((a,b)=>a.az-b.az);
+    const index=ordered.findIndex(e=>e.id===selected);
+    if(index<0)return;
+    elements=elements.filter(e=>e.id!==selected);
+    selected=(ordered[index+1]??ordered[index-1])?.id??null;
+    renderAll(true);
+  }
+  function createNumberSlider(container,label,object,key,{min,max,step,numberStep=step,unit='',digits=2,hint='',slider=true,displayScale=1,logarithmic=false,integer=false,onChange=refresh,accept=()=>true}){
+    const toSlider=value=>logarithmic?Math.log10(value):value;
+    const fromSlider=value=>logarithmic?10**value:value;
+    const lower=()=>typeof min==='function'?min():min;
+    const upper=()=>typeof max==='function'?max():max;
+    const wrap=document.createElement('div');wrap.className='parameter';const head=document.createElement('div');head.className='parameter-head';const lbl=document.createElement('label');lbl.textContent=label;const val=document.createElement('strong');head.append(lbl,val);wrap.append(head);
+    const row=document.createElement('div');row.className='controlrow';const range=document.createElement('input');range.type='range';range.step=step;range.setAttribute('aria-label',label);
+    const num=document.createElement('input');num.type='number';num.className='num';num.step=numberStep;num.setAttribute('aria-label',label+'数值输入');
+    const sync=()=>{
+      const lo=lower(),hi=upper(),display=object[key]*displayScale;
+      num.min=lo;
+      if(Number.isFinite(hi))num.max=hi;
+      num.disabled=lo===hi;
+      if(slider){
+        range.min=toSlider(lo);range.max=toSlider(hi);
+        range.value=toSlider(clamp(display,lo,hi));
+        range.disabled=lo===hi;
+      }
+      num.value=displayScale===1?display:Number(display.toPrecision(12));
+      val.textContent=fmt(display,digits)+' '+unit;
+      if(logarithmic)range.setAttribute('aria-valuetext',val.textContent);
+    };
+    const change=value=>{
+      if(Number.isFinite(value)){
+        const next=clamp(integer?Math.round(value):value,lower(),upper())/displayScale;
+        if(accept(next))object[key]=next;
+      }
+      sync();
+      onChange();
+    };
+    sync();
+    range.addEventListener('input',()=>change(fromSlider(range.valueAsNumber)));
+    num.addEventListener('change',()=>change(num.valueAsNumber));
+    if(slider)row.append(range);row.append(num);wrap.append(row);if(hint){const h=document.createElement('div');h.className='parameter-small';h.textContent=hint;wrap.append(h)}container.append(wrap);return sync;
+  }
+  function renderSource(){
+    const c=$('#sourceControls');
+    c.innerHTML='';
+    createNumberSlider(c,'电子束数量',settings,'beamCount',{
+      min:1,max:MAX_BEAM_COUNT,step:1,unit:'束',digits:0,integer:true,
+      hint:'束阵列以源为中心。阵列孔数随束数同步变化。',
+      onChange:()=>{
+        if(settings.showBeams.length===settings.beamCount)return;
+        settings.showBeams=Array.from({length:settings.beamCount},(_,i)=>settings.showBeams[i]??true);
+        resetProfile();
+        renderBeamControls();
+        renderSelected();
+        refresh();
+      }
+    });
+    // Preserve larger widths already stored by older versions.
+    const maxFwhm=Math.max(FWHM_MAX_UM,settings.fwhm*UM_PER_MM);
+    createNumberSlider(c,'单束横向 FWHM',settings,'fwhm',{
+      min:FWHM_MIN_UM,max:maxFwhm,step:'any',unit:'μm',digits:3,displayScale:UM_PER_MM,logarithmic:true,
+      hint:'各束共用此束宽。可直接输入 μm 数值，滑块按对数刻度调节。'
+    });
+    createNumberSlider(c,'相邻束中心间距',settings,'beamPitch',{min:.1,max:2.5,step:.05,unit:'mm',hint:'阵列孔距随束间距同步变化'});
+    createNumberSlider(c,'发射角标准差 σ',settings,'divergence',{min:0,max:40,step:.5,unit:'mrad',digits:1,hint:'0 mrad 时各电子沿 +Z 严格平行；非零时为角度发散'});
+    createNumberSlider(c,'每束追迹粒子数',settings,'particles',{min:500,max:3000,step:500,numberStep:1,unit:'个',digits:0,hint:'画布显示部分轨迹，统计使用全部追迹粒子。'});
+  }
+  function renderList(){
+    const list=$('#elementList');
+    list.replaceChildren();
+    $('#countLabel').textContent=elements.length+' 个';
+    const addSource=$('[data-add="source"]'),addSample=$('[data-add="sample"]');
+    addSource.hidden=!!elById('src');
+    addSample.hidden=!!elById('sample');
+    $('#addEndpoints').hidden=addSource.hidden&&addSample.hidden;
+    for(const e of elements){
+      const row=document.createElement('div');
+      row.className='item';
+      row.dataset.elementId=e.id;
+      const heading=document.createElement('div');
+      heading.className='item-heading';
+      const button=document.createElement('button');
+      button.className='item-select';
+      button.type='button';
+      const title=document.createElement('span');
+      title.className='item-left';
+      const dot=document.createElement('span');
+      dot.className='item-dot '+e.type;
+      const name=document.createElement('span');
+      name.className='item-name';
+      name.textContent=e.name;
+      title.append(dot,name);
+      const loss=document.createElement('span');
+      loss.className='loss';
+      button.append(title,loss);
+      button.addEventListener('click',()=>{
+        selected=e.id;
+        updateListData();
+        renderSelected();
+        draw();
+      });
+      const rename=document.createElement('button');
+      rename.type='button';
+      rename.className='item-rename';
+      rename.textContent='改名';
+      const nameInput=document.createElement('input');
+      nameInput.type='text';
+      nameInput.className='num item-name-input';
+      nameInput.maxLength=60;
+      nameInput.hidden=true;
+      rename.addEventListener('click',()=>{
+        nameInput.value=e.name;
+        nameInput.setAttribute('aria-label','编辑 '+e.name+' 的名称');
+        nameInput.hidden=false;
+        button.hidden=true;
+        rename.hidden=true;
+        nameInput.focus();
+        nameInput.select();
+      });
+      const endRename=(commit,restoreFocus)=>{
+        if(nameInput.hidden)return;
+        nameInput.hidden=true;
+        button.hidden=false;
+        rename.hidden=false;
+        const nextName=nameInput.value.trim();
+        if(commit&&nextName&&nextName!==e.name){
+          e.name=nextName;
+          if(selected===e.id)renderSelected();
+          refresh();
+        }
+        if(restoreFocus)rename.focus();
+      };
+      nameInput.addEventListener('blur',()=>endRename(true,false));
+      nameInput.addEventListener('keydown',ev=>{
+        if(ev.isComposing||(ev.key!=='Enter'&&ev.key!=='Escape'))return;
+        ev.preventDefault();
+        endRename(ev.key==='Enter',true);
+      });
+      heading.append(button,rename,nameInput);
+      const coords=document.createElement('div');
+      coords.className='item-position';
+      for(const [axis,min,max] of [['x',X_MIN,X_MAX],['z',Z_MIN+DZ_MIN,Z_MAX+DZ_MAX]]){
+        const label=document.createElement('label');
+        label.textContent=axis.toUpperCase();
+        const input=document.createElement('input');
+        input.type='number';
+        input.className='num';
+        input.dataset.axis=axis;
+        input.step='any';
+        input.min=min;
+        input.max=max;
+        input.addEventListener('change',()=>{
+          if(Number.isFinite(input.valueAsNumber)){
+            const value=clamp(input.valueAsNumber,min,max);
+            if(axis==='x')e.dx=value;
+            else {
+              e.z=clamp(value-e.dz,Z_MIN,Z_MAX);
+              e.dz=value-e.z;
+            }
+            selected=e.id;
+            renderSelected();
+            refresh();
+          }
+          input.value=axis==='x'?e.dx:Number((e.z+e.dz).toFixed(10));
+        });
+        input.addEventListener('keydown',ev=>{
+          if(ev.key==='Enter'&&!ev.isComposing){
+            input.blur();
+            input.focus();
+          }
+        });
+        label.append(input);
+        coords.append(label);
+      }
+      row.append(heading,coords);
+      list.append(row);
+    }
+    updateListData();
+  }
+  function updateListData(){
+    const list=$('#elementList');
+    const rows=Array.from(list.children);
+    for(const row of rows){
+      const e=elById(row.dataset.elementId);
+      const active=selected===e.id;
+      row.classList.toggle('active',active);
+      row.querySelector('.item-select').setAttribute('aria-pressed',active);
+      const name=row.querySelector('.item-name');
+      name.textContent=e.name;
+      name.title=e.name;
+      row.querySelector('.item-rename').setAttribute('aria-label','改名 '+e.name);
+      const x=row.querySelector('[data-axis="x"]'),z=row.querySelector('[data-axis="z"]');
+      x.setAttribute('aria-label',e.name+' 实际 X 坐标（mm）');
+      z.setAttribute('aria-label',e.name+' 实际 Z 坐标（mm）');
+      if(document.activeElement!==x)x.value=e.dx;
+      if(document.activeElement!==z)z.value=Number((e.z+e.dz).toFixed(10));
+      const loss=(latest.losses[e.id]||0)/(latest.N||1)*100;
+      const badge=row.querySelector('.loss');
+      badge.textContent=e.type==='sample'?'观测':e.type==='source'?'发射':latest.N?'−'+fmt(loss,1)+'%':'—';
+      badge.classList.toggle('none',loss<.005);
+    }
+    if(!dragging){
+      rows.sort((a,b)=>{
+        const first=elById(a.dataset.elementId),second=elById(b.dataset.elementId);
+        return (first.z+first.dz)-(second.z+second.dz);
+      });
+      rows.forEach((row,i)=>{if(row!==list.children[i])list.insertBefore(row,list.children[i]);});
+    }
+  }
+  function updateSelectedHints(){
+    const e=elById(selected);
+    if(!e)return;
+    const position=$('#selectedPositionHint');
+    if(position){
+      const z=e.z+e.dz;
+      position.textContent='当前中心位置 X = '+fmt(e.dx)+' mm，Z = '+fmt(z)+' mm。可在画布内拖动此器件。';
+      if(e.type==='aperture'&&e.thickness>0)position.textContent+=' 光阑入口 / 出口 Z = '+fmt(z-e.thickness/2,3)+' / '+fmt(z+e.thickness/2,3)+' mm。';
+    }
+    const channels=$('#channelHint');
+    if(channels){
+      if(settings.beamCount===1){
+        channels.textContent='当前为 1 束，阵列器件有 1 个居中的孔。';
+        return;
+      }
+      const diameter=Math.min(e.diameter,settings.beamPitch);
+      const rule=settings.allowCrossHole?'粒子通过实际命中的通道。':'各束通过同编号通道。';
+      channels.textContent=settings.beamCount+' 孔 · 孔距 '+fmt(settings.beamPitch,3)+' mm · 有效单孔直径 '+fmt(diameter,3)+' mm。'+rule;
+      if(diameter<e.diameter)channels.textContent+=' 单孔直径上限为孔距。';
+    }
+  }
+  function renderDeflectorDrive(container,e){
+    const angleLimit=()=>e.sensitivity_mrad_per_v*e.voltage_limit_v;
+    const syncDrive=()=>{
+      syncVoltage();
+      syncAngle();
+      refresh();
+    };
+    createNumberSlider(container,'偏转能力',e,'sensitivity_mrad_per_v',{
+      min:0,max:Infinity,step:'any',unit:'mrad/V',digits:4,slider:false,
+      accept:value=>Number.isFinite(value*e.voltage_limit_v),onChange:syncDrive
+    });
+    createNumberSlider(container,'电压上限',e,'voltage_limit_v',{
+      min:0,max:Infinity,step:'any',unit:'V',digits:3,slider:false,
+      accept:value=>Number.isFinite(value*e.sensitivity_mrad_per_v),
+      onChange:()=>{
+        e.voltage_v=clamp(e.voltage_v,-e.voltage_limit_v,e.voltage_limit_v);
+        syncDrive();
+      }
+    });
+    const syncVoltage=createNumberSlider(container,'工作电压',e,'voltage_v',{
+      min:()=>-e.voltage_limit_v,max:()=>e.voltage_limit_v,step:'any',unit:'V',digits:3,
+      hint:'可输入正负电压，绝对值受电压上限约束。',onChange:syncDrive
+    });
+    const driveAngle={
+      get angle(){return deflectionMrad(e);},
+      set angle(value){
+        if(e.sensitivity_mrad_per_v>0)e.voltage_v=clamp(value/e.sensitivity_mrad_per_v,-e.voltage_limit_v,e.voltage_limit_v);
+      }
+    };
+    const syncAngle=createNumberSlider(container,'附加偏转角',driveAngle,'angle',{
+      min:()=>-angleLimit(),max:angleLimit,step:'any',unit:'mrad',digits:3,
+      hint:'偏转角 = 偏转能力 × 工作电压。正值向 +X 偏转。',onChange:syncDrive
+    });
+  }
+  function renderSelected(){
+    const c=$('#selectedControls'),e=elById(selected);
+    c.replaceChildren();
+    $('#selectedTitle').textContent=e?.name??'选择器件';
+    $('#selectedKind').textContent=e?TYPE[e.type]:'';
+    $('#removeBtn').hidden=!e;
+    if(!e)return;
+    createNumberSlider(c,'标称轴向位置 Z₀',e,'z',{min:Z_MIN,max:Z_MAX,step:1,unit:'mm',slider:false,hint:'编辑束线布置，实际 Z = 标称位置 + 轴向平移'});
+    createNumberSlider(c,'横向平移 ΔX',e,'dx',{min:X_MIN,max:X_MAX,step:.05,unit:'mm',hint:'正值表示向上偏离设计光轴'});
+    createNumberSlider(c,'轴向平移 ΔZ',e,'dz',{min:DZ_MIN,max:DZ_MAX,step:.5,unit:'mm',hint:'正值表示沿电子传播方向移动'});
+    if(e.type==='aperture'||e.type==='lens'){
+      const field=document.createElement('label');
+      field.className='parameter aperture-mode';
+      field.textContent=e.type==='aperture'?'光阑孔型':'透镜孔型';
+      const mode=document.createElement('select');
+      mode.className='num';
+      mode.add(new Option('单孔','1'));
+      mode.add(new Option('阵列孔（随束数）','array'));
+      mode.value=hasHoleArray(e)?'array':'1';
+      mode.addEventListener('change',()=>{
+        e.channels=mode.value==='array'?'array':1;
+        renderSelected();
+        $('#selectedControls select').focus();
+        refresh();
+      });
+      field.append(mode);
+      c.append(field);
+    }
+    const multi=hasHoleArray(e);
+    if(e.type==='aperture'||e.type==='lens'||e.type==='deflector'){
+      createNumberSlider(c,multi?'单孔通光直径':'通光孔径直径',e,'diameter',{min:DIAMETER_MIN,max:DIAMETER_MAX,step:.01,unit:'mm'});
+    }
+    if(e.type==='aperture')createNumberSlider(c,'光阑高度（Z 向厚度）',e,'thickness',{min:0,max:APERTURE_MAX_THICKNESS,step:.1,numberStep:'any',unit:'mm',digits:3,hint:'实际 Z 为光阑中心。0 mm 表示薄孔；大于 0 时从入口到出口检查孔壁。'});
+    if(multi){
+      const hint=document.createElement('div');
+      hint.className='parameter-hint';
+      hint.id='channelHint';
+      c.append(hint);
+    }
+    if(e.type==='lens')createNumberSlider(c,multi?'各通道共用焦距 f':'等效薄透镜焦距 f',e,'f',{min:FOCAL_MIN,max:FOCAL_MAX,step:.1,numberStep:'any',unit:'mm',hint:'正焦距，轨迹斜率改变量为 −(x−本通道镜轴)/f'});
+    if(e.type==='deflector'){
+      renderDeflectorDrive(c,e);
+      createNumberSlider(c,'偏转器长度',e,'length',{min:2,max:DEFLECTOR_MAX_LENGTH,step:1,unit:'mm',digits:0,hint:'检查入口、内部和出口的孔径遮挡'});
+    }
+    if(e.type==='sample')createNumberSlider(c,'样品有效窗口宽度',e,'width',{min:.1,max:15,step:.1,unit:'mm',hint:'仅用于统计落在有效范围内的电子，不视为前级阻挡'});
+    if(e.type==='source'){const d=document.createElement('div');d.className='parameter-hint';d.textContent='束源平移时，各束中心同步移动。束数、束间距、束宽和发射角分布可在上方设置。';c.append(d);}
+    const end=document.createElement('div');end.className='parameter-hint';end.style.marginTop='15px';end.id='selectedPositionHint';c.append(end);
+    updateSelectedHints();
+  }
+  function refresh(){latest=trace();renderMetrics();updateListData();updateSelectedHints();syncQuickDeflectors();draw();}
+  function renderQuickDeflectors(){
+    const root=$('#quickDeflectors');
+    root.replaceChildren();quickEntries=[];
+    const devices=elements.filter(e=>e.type==='deflector').sort((a,b)=>(a.z+a.dz)-(b.z+b.dz));
+    if(!devices.length){root.textContent='当前没有偏转器，请在器件列表添加。';return;}
+    for(const e of devices){
+      const row=document.createElement('div');row.className='quick-row';
+      const title=document.createElement('div');title.className='quick-title';row.append(title);
+      const angle={
+        get value(){return deflectionMrad(e);},
+        set value(v){if(e.sensitivity_mrad_per_v>0)e.voltage_v=clamp(v/e.sensitivity_mrad_per_v,-e.voltage_limit_v,e.voltage_limit_v);}
+      };
+      const limit=()=>e.sensitivity_mrad_per_v*e.voltage_limit_v;
+      const sync=createNumberSlider(row,'偏转角',angle,'value',{min:()=>-limit(),max:limit,step:'any',digits:4,unit:'mrad',
+        onChange:()=>{if(selected===e.id)renderSelected();refresh();}});
+      const volts=document.createElement('div');volts.className='quick-voltage';row.append(volts);root.append(row);
+      quickEntries.push({e,title,volts,sync});
+    }
+    syncQuickDeflectors();
+  }
+  function syncQuickDeflectors(){
+    for(const {e,title,volts,sync} of quickEntries){
+      title.textContent=e.name+' · Z '+fmt(e.z+e.dz,2)+' mm';
+      volts.textContent='工作电压 '+fmt(e.voltage_v,4)+' V / ±'+fmt(e.voltage_limit_v,3)+' V';
+      sync();
+    }
+  }
+  function renderBeamControls(){
+    const beamViews=$('#beamViewList'),profile=$('#profileBeam');
+    const previous=Number(profile.value);
+    beamViews.replaceChildren();
+    profile.replaceChildren();
+    for(let i=0;i<settings.beamCount;i++){
+      const name=BEAM_LABELS[i]+' 束';
+      const label=document.createElement('label');
+      label.className='check';
+      const input=document.createElement('input');
+      input.type='checkbox';
+      input.dataset.beamView=i;
+      input.checked=settings.showBeams[i];
+      input.addEventListener('change',()=>{settings.showBeams[i]=input.checked;draw();});
+      const tag=document.createElement('span'),swatch=document.createElement('i');
+      swatch.className='swatch';
+      swatch.style.backgroundColor=BEAM_COLORS[i];
+      tag.append(swatch,name);
+      label.append(input,tag);
+      beamViews.append(label);
+      profile.add(new Option(name,String(i)));
+    }
+    profile.value=String(Math.min(previous,settings.beamCount-1));
+    $('#beamCountLabel').textContent=settings.beamCount+' 束';
+    for(const id of ['beamCards','clippingRows','landingRows'])$('#'+id).classList.toggle('many-beams',settings.beamCount>6);
+  }
+  function renderAll(full=false){
+    latest=trace();
+    if(full)renderSource();
+    renderBeamControls();
+    $('#crossHoleMode').checked=settings.allowCrossHole;
+    renderMetrics();renderList();renderSelected();renderQuickDeflectors();draw();
+  }
+  function renderBeamCards(r){
+    const c=$('#beamCards');c.innerHTML='';
+    for(const beam of r.beams){
+      const card=document.createElement('div');card.className='beam-card';
+      const title=document.createElement('div');title.className='beam-name';
+      const dot=document.createElement('i');dot.className='beam-dot';dot.style.background=BEAM_COLORS[beam.id];title.append(dot,document.createTextNode(beam.name));
+      const value=document.createElement('div');value.className='beam-number';value.style.color=BEAM_COLORS[beam.id];value.textContent=fmt(beam.countSurvive/beam.N*100,1)+'%';
+      const extra=document.createElement('div');extra.className='beam-extra';extra.textContent='到达样品面 '+beam.countSurvive+'/'+beam.N+' · 落入有效区 '+fmt(beam.countSample/beam.N*100,1)+'%';
+      const progress=document.createElement('div');progress.className='beam-progress';const bar=document.createElement('span');bar.style.width=clamp(beam.countSurvive/beam.N*100,0,100)+'%';bar.style.background=BEAM_COLORS[beam.id];progress.append(bar);
+      card.append(title,value,extra,progress);c.append(card);
+    }
+  }
+  function renderSampleLanding(beams){
+    const sampleX=elById('sample').dx;
+    const formatX=value=>fmt(Math.abs(value)<.0000005?0:value,6);
+    const landings=beams.map(beam=>{
+      const target=sampleX+beam.offset;
+      return {beam,target,delta:(beam.centroid-target)*UM_PER_MM};
+    });
+    const largest=Math.max(.0009,...landings.filter(p=>Number.isFinite(p.delta)).map(p=>Math.abs(p.delta)));
+    const padded=largest*1.05;
+    const order=10**Math.floor(Math.log10(padded));
+    const limit=Math.ceil(padded/order)*order;
+
+    const rows=$('#landingRows');
+    rows.replaceChildren();
+    for(const {beam,target,delta} of landings){
+      const row=document.createElement('div');
+      row.className='landing-row';
+      row.style.setProperty('--beam-color',BEAM_COLORS[beam.id]);
+      const name=document.createElement('span');
+      name.className='landing-name';
+      name.textContent=beam.name;
+      const track=document.createElement('div');
+      track.className='landing-track';
+      track.setAttribute('aria-hidden','true');
+      const reference=document.createElement('span');
+      reference.className='landing-dot target';
+      const value=document.createElement('div');
+      value.className='landing-value';
+      const error=document.createElement('strong');
+      const locations=document.createElement('small');
+      locations.textContent='目标 X '+formatX(target)+' mm';
+      if(Number.isFinite(delta)){
+        const position=50+50*delta/limit;
+        const link=document.createElement('span');
+        link.className='landing-link';
+        link.style.left=Math.min(50,position)+'%';
+        link.style.width=Math.abs(position-50)+'%';
+        const actual=document.createElement('span');
+        actual.className='landing-dot actual';
+        actual.style.left=position+'%';
+        track.append(link,reference,actual);
+        const displayDelta=Math.abs(delta)<.0005?0:delta;
+        error.textContent='ΔX '+(displayDelta>0?'+':'')+fmt(displayDelta,3)+' μm';
+        locations.textContent+=' · 实际 X '+formatX(beam.centroid)+' mm';
+      }else{
+        track.append(reference);
+        error.textContent='未到达样品面';
+      }
+      value.append(error,locations);
+      row.append(name,track,value);
+      rows.append(row);
+    }
+    const tick=Number(limit.toPrecision(3));
+    $('#landingTicks').replaceChildren(...['−'+tick,'0','+'+tick+' μm'].map(label=>{
+      const span=document.createElement('span');
+      span.textContent=label;
+      return span;
+    }));
+  }
+  function renderSampleClipping({beams,sampleMin,sampleMax}){
+    const baseWidth=sampleMax-sampleMin;
+    let low=sampleMin,high=sampleMax;
+    for(const beam of beams)for(const x of beam.passed){low=Math.min(low,x);high=Math.max(high,x);}
+    const padding=Math.max(baseWidth,high-low)*.04;
+    low-=padding;high+=padding;
+    const width=high-low,at=x=>100*(x-low)/width;
+    const edges=Array.from({length:97},(_,i)=>low+width*i/96);
+    edges.push(sampleMin,sampleMax);
+    const boundaries=[...new Set(edges)].sort((a,b)=>a-b);
+    const series=beams.map(beam=>{
+      const counts=new Array(boundaries.length-1).fill(0);
+      const sorted=beam.passed.slice().sort((a,b)=>a-b);
+      let bin=0;
+      for(const x of sorted){
+        while(bin+1<counts.length&&x>=boundaries[bin+1])bin++;
+        const index=x===sampleMax&&bin>0?bin-1:bin;
+        counts[index]++;
+      }
+      return {beam,counts};
+    });
+    const peak=Math.max(1,...series.flatMap(s=>s.counts));
+    const rows=$('#clippingRows');
+    rows.replaceChildren();
+    for(const {beam,counts} of series){
+      const row=document.createElement('div');
+      row.className='landing-row';
+      row.style.setProperty('--beam-color',BEAM_COLORS[beam.id]);
+      const name=document.createElement('span');
+      name.className='landing-name';
+      name.textContent=beam.name;
+      const track=document.createElement('div');
+      track.className='landing-track sample-track';
+      track.setAttribute('aria-hidden','true');
+      const windowBand=document.createElement('span');
+      windowBand.className='sample-window';
+      windowBand.style.left=at(sampleMin)+'%';
+      windowBand.style.width=(at(sampleMax)-at(sampleMin))+'%';
+      track.append(windowBand);
+      counts.forEach((count,i)=>{
+        if(!count)return;
+        const a=boundaries[i],b=boundaries[i+1];
+        const bar=document.createElement('span');
+        bar.className='sample-bin'+(b<=sampleMin||a>=sampleMax?' outside':'');
+        bar.style.left=at(a)+'%';
+        bar.style.width=(at(b)-at(a))+'%';
+        bar.style.height=(100*count/peak)+'%';
+        track.append(bar);
+      });
+      const value=document.createElement('div');
+      value.className='landing-value';
+      const title=document.createElement('strong'),note=document.createElement('small');
+      const missed=beam.countSurvive-beam.countSample;
+      title.textContent=beam.countSurvive?'窗口内 '+beam.countSample+' · 窗口外 '+missed:'未到达样品面';
+      note.textContent=beam.countSurvive?'窗口外占到达粒子 '+fmt(100*missed/beam.countSurvive,1)+'%':'上游拦截 '+beam.N+' / '+beam.N;
+      value.append(title,note);
+      row.append(name,track,value);
+      rows.append(row);
+    }
+    $('#sampleWindowEdges').textContent='有效窗口 X = '+fmt(sampleMin,4)+' 至 '+fmt(sampleMax,4)+' mm。柱高表示各位置的到达粒子数。';
+    $('#clippingAxis').hidden=false;
+    const axisLabel=x=>fmt(Math.abs(x)<.0005?0:x,3);
+    $('#clippingTicks').replaceChildren(...[axisLabel(low),axisLabel((low+high)/2),axisLabel(high)+' mm'].map(label=>{
+      const span=document.createElement('span');
+      span.textContent=label;
+      return span;
+    }));
+  }
+  const profileCanvas=$('#profileCanvas'),profileCtx=profileCanvas.getContext('2d');
+  const NM_PER_MM=1e6,MIN_PROFILE_SPAN=2;
+  let profileReference=[],profileView=null,profileFrame=null,profileDrag=null;
+
+  function resetProfile(){
+    profileView=null;
+    profileDrag=null;
+  }
+  function profileBins(positions,origin,low,high,count){
+    const bins=new Array(count).fill(0),width=(high-low)/count;
+    for(const x of positions){
+      const local=(x-origin)*NM_PER_MM;
+      if(local>=low&&local<=high)bins[Math.min(count-1,Math.floor((local-low)/width))]++;
+    }
+    return bins;
+  }
+  function drawSampleProfile(){
+    if(!latest||latest.problem)return;
+    const {width:w,height:h}=profileCanvas.getBoundingClientRect();
+    if(w<100||h<100)return;
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    const pxw=Math.round(w*dpr),pxh=Math.round(h*dpr);
+    if(profileCanvas.width!==pxw||profileCanvas.height!==pxh){profileCanvas.width=pxw;profileCanvas.height=pxh;}
+    const ctx=profileCtx;
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+
+    const id=Number($('#profileBeam').value),beam=latest.beams[id],reference=profileReference[id].passed;
+    const origin=(Math.min(...reference)+Math.max(...reference))/2;
+    let extent=0;
+    for(const x of reference)extent=Math.max(extent,Math.abs((x-origin)*NM_PER_MM));
+    const fullSpan=Math.max(MIN_PROFILE_SPAN,extent*2.16);
+    const span=clamp(profileView?.span??fullSpan,MIN_PROFILE_SPAN,fullSpan);
+    const panLimit=(fullSpan-span)/2,center=clamp(profileView?.center??0,-panLimit,panLimit);
+    const low=center-span/2,high=center+span/2;
+    const left=48,right=w-16,top=16,bottom=h-44;
+    const sx=x=>left+(x-low)*(right-left)/span;
+    profileFrame={span,center,fullSpan,left,right};
+    const spanInput=$('#profileSpan');
+    spanInput.value=Number(span.toPrecision(10));
+    spanInput.max=Number(fullSpan.toPrecision(10));
+    $('#profileZoomIn').disabled=span<=MIN_PROFILE_SPAN;
+    $('#profileZoomOut').disabled=span>=fullSpan;
+
+    const count=clamp(Math.floor((right-left)/6),28,120);
+    const showReference=$('#profileReference').checked;
+    const actualBins=profileBins(beam.passed,origin,low,high,count);
+    const referenceBins=showReference?profileBins(reference,origin,low,high,count):[];
+    const crossingBins=beam.crossedArrivals?.length?profileBins(beam.crossedArrivals,origin,low,high,count):[];
+    const peak=Math.max(1,...actualBins,...referenceBins);
+    const sy=n=>bottom-(bottom-top)*n/peak;
+    const a=sx((latest.sampleMin-origin)*NM_PER_MM),b=sx((latest.sampleMax-origin)*NM_PER_MM);
+    const windowLeft=clamp(a,left,right),windowRight=clamp(b,left,right);
+    const divisor=span>=NM_PER_MM?NM_PER_MM:span>=1000?1000:1;
+    const unit=divisor===NM_PER_MM?'mm':divisor===1000?'μm':'nm';
+
+    ctx.fillStyle='#60dbb713';
+    ctx.fillRect(windowLeft,top,windowRight-windowLeft,bottom-top);
+    ctx.font='10px system-ui,sans-serif';ctx.textBaseline='middle';ctx.textAlign='right';
+    for(const fraction of [0,.5,1]){
+      const y=sy(peak*fraction);
+      ctx.strokeStyle='#26394c';ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();
+      ctx.fillStyle='#9fb2c4';
+      ctx.fillText(fmt(100*peak*fraction/beam.N,2)+'%',left-4,y);
+    }
+    ctx.textAlign='center';
+    for(const [tick,label] of axisTicks(low/divisor,high/divisor,w<500?4:7)){
+      const x=sx(tick*divisor);
+      ctx.strokeStyle='#233448';ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bottom);ctx.stroke();
+      ctx.fillStyle='#9fb2c4';ctx.fillText(label,x,bottom+13);
+    }
+    ctx.fillText('相对 X ('+unit+')', (left+right)/2,bottom+32);
+
+    function strokeBins(bins,color,bandLeft,bandRight,dash=[]){
+      if(bandRight<=bandLeft)return;
+      ctx.save();
+      ctx.beginPath();ctx.rect(bandLeft,top-2,bandRight-bandLeft,bottom-top+4);ctx.clip();
+      ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash(dash);
+      ctx.beginPath();ctx.moveTo(left,sy(bins[0]));
+      const pixelWidth=(right-left)/bins.length;
+      for(let i=0;i<bins.length;i++){
+        const x=left+(i+1)*pixelWidth;
+        ctx.lineTo(x,sy(bins[i]));
+        if(i+1<bins.length)ctx.lineTo(x,sy(bins[i+1]));
+      }
+      ctx.stroke();ctx.restore();
+    }
+    if(beam.countSurvive){
+      strokeBins(actualBins,'#ff91a7',left,windowLeft);
+      strokeBins(actualBins,'#60dbb7',windowLeft,windowRight);
+      strokeBins(actualBins,'#ff91a7',windowRight,right);
+    }
+    if(showReference)strokeBins(referenceBins,'#c4cdd6',left,right,[5,4]);
+    if(crossingBins.some(Boolean))strokeBins(crossingBins,'#e9e477',left,right,[2,3]);
+
+    ctx.strokeStyle='#60dbb7';ctx.lineWidth=1;ctx.setLineDash([4,4]);
+    for(const edge of [a,b]){
+      if(edge<left||edge>right)continue;
+      ctx.beginPath();ctx.moveTo(edge,top);ctx.lineTo(edge,bottom);ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    const windowInfo=b<left||a>right?'有效窗口在视野外':a<left&&b>right?'当前视野在有效窗口内':'绿虚线为有效窗口边界';
+    const arrived=actualBins.reduce((sum,n)=>sum+n,0);
+    $('#profileStatus').textContent='相对坐标原点 X = '+fmt(origin,9)+' mm · '+windowInfo+' · 视野内实际到达 '+arrived+' / '+beam.countSurvive+' 个';
+  }
+  function changeProfileSpan(requested,anchor=.5){
+    if(!profileFrame)return;
+    const {span,center,fullSpan}=profileFrame;
+    const next=clamp(requested,MIN_PROFILE_SPAN,fullSpan);
+    profileView={span:next,center:center+(anchor-.5)*(span-next)};
+    drawSampleProfile();
+  }
+  $('#profileBeam').addEventListener('change',()=>{resetProfile();drawSampleProfile();});
+  $('#profileReference').addEventListener('change',drawSampleProfile);
+  $('#profileFit').addEventListener('click',()=>{resetProfile();drawSampleProfile();});
+  $('#profileZoomIn').addEventListener('click',()=>{if(profileFrame)changeProfileSpan(profileFrame.span/2);});
+  $('#profileZoomOut').addEventListener('click',()=>{if(profileFrame)changeProfileSpan(profileFrame.span*2);});
+  $('#profileSpan').addEventListener('change',ev=>{
+    const value=ev.target.valueAsNumber;
+    if(Number.isFinite(value))changeProfileSpan(value);
+    else drawSampleProfile();
+  });
+  profileCanvas.addEventListener('wheel',ev=>{
+    if(!profileFrame||ev.deltaY===0)return;
+    ev.preventDefault();
+    const {left,right,span}=profileFrame;
+    const x=ev.clientX-profileCanvas.getBoundingClientRect().left;
+    changeProfileSpan(span*(ev.deltaY<0?.8:1.25),clamp((x-left)/(right-left),0,1));
+  },{passive:false});
+  profileCanvas.addEventListener('pointerdown',ev=>{
+    if(ev.button!==0||!profileFrame||profileDrag)return;
+    profileDrag={id:ev.pointerId,x:ev.clientX,frame:profileFrame};
+    profileCanvas.setPointerCapture(ev.pointerId);
+  });
+  profileCanvas.addEventListener('pointermove',ev=>{
+    if(profileDrag?.id!==ev.pointerId)return;
+    const {center,span,left,right}=profileDrag.frame;
+    profileView={span,center:center+(profileDrag.x-ev.clientX)*span/(right-left)};
+    drawSampleProfile();
+  });
+  for(const event of ['pointerup','pointercancel','lostpointercapture'])profileCanvas.addEventListener(event,ev=>{
+    if(profileDrag?.id===ev.pointerId)profileDrag=null;
+  });
+
+  function renderCrossings(r){
+    $('#crossingLegend').hidden=!settings.allowCrossHole;
+    $('#profileCrossingLegend').hidden=!settings.allowCrossHole;
+    $('#crossingReport').hidden=!settings.allowCrossHole;
+    if(!settings.allowCrossHole)return;
+    $('#crossingSummary').textContent=r.problem??(r.countCrossed
+      ?'跨孔粒子 '+r.countCrossed+' / '+r.N+'（'+fmt(100*r.countCrossed/r.N,2)+'%）；其中 '+r.countCrossedAtSample+' 个到达样品面。黄色标记显示跨孔位置及后续轨迹。'
+      :'当前未发现粒子通过其他通道的孔。');
+  }
+  function renderMetrics(){
+    const r=latest;
+    drawSampleIntensity();
+    renderCrossings(r);
+    $('#profileDetail').hidden=!!r.problem;
+    if(r.problem){
+      resetProfile();
+      profileFrame=null;
+      profileReference=[];
+      for(const id of ['passRate','blockedRate','worstName','onSample','passFoot','blockFoot','worstFoot','sampleFoot','baseline','deltaRate','hitCount','spanWidth'])$('#'+id).textContent='—';
+      for(const id of ['beamCards','landingRows','landingTicks','clippingRows'])$('#'+id).replaceChildren();
+      for(const id of ['resultRows','sampleWindowEdges','interpret'])$('#'+id).textContent=r.problem;
+      $('#clippingAxis').hidden=true;
+      const warning=$('#geometryWarning');
+      warning.className='warning show';
+      warning.textContent=r.problem;
+      return;
+    }
+    const frac=r.countSurvive/r.N,blk=1-frac,on=r.countSample/r.N;
+    profileReference=r.countSurvive===r.N?r.beams:trace(positioned(),false,{ignoreClipping:true}).beams;
+    drawSampleProfile();
+    renderBeamCards(r);renderSampleLanding(r.beams);renderSampleClipping(r);$('#passRate').textContent=fmt(frac*100,1)+'%';$('#blockedRate').textContent=fmt(blk*100,1)+'%';$('#onSample').textContent=fmt(on*100,1)+'%';
+    $('#passFoot').textContent= r.countSurvive+' / '+r.N+' 个粒子到达样品面';
+    $('#blockFoot').textContent=(r.N-r.countSurvive)+' 个粒子被孔径或器件内壁拦截';
+    $('#sampleFoot').textContent='有效区域：'+fmt(elById('sample').width,1)+' mm';
+    const worst=r.mid.reduce((a,e)=>!a||r.losses[e.id]>r.losses[a.id]?e:a,null);
+    if(worst&&r.losses[worst.id]>0){$('#worstName').textContent=worst.name;$('#worstFoot').textContent='独立拦截 '+fmt(r.losses[worst.id]/r.N*100,2)+'%（占发射总数）';}else{$('#worstName').textContent='暂无明显拦截';$('#worstFoot').textContent='当前器件均未明显截获电子';}
+    const rows=$('#resultRows');
+    rows.replaceChildren();
+    let remaining=r.N;
+    const beamRemaining=r.beams.map(beam=>beam.N);
+    for(const e of r.mid){
+      const lost=r.losses[e.id],cut=lost/r.N;
+      remaining-=lost;
+      const transmission=remaining/r.N;
+      const row=document.createElement('div'),nameWrap=document.createElement('div');
+      row.className='result-row';
+      const name=document.createElement('span'),split=document.createElement('span');
+      name.className='n';
+      name.textContent=e.name;
+      split.className='result-split';
+      for(const beam of r.beams){
+        beamRemaining[beam.id]-=beam.losses[e.id];
+        const value=document.createElement('span');
+        value.textContent=BEAM_LABELS[beam.id]+' '+fmt(100*beamRemaining[beam.id]/beam.N,0)+'%';
+        split.append(value);
+      }
+      nameWrap.append(name,split);
+      const bar=document.createElement('div'),fill=document.createElement('div'),loss=document.createElement('div');
+      bar.className='bar';
+      fill.className='bar-fill';
+      fill.style.width=(transmission*100)+'%';
+      loss.className='bar-loss';
+      loss.style.left=(transmission*100)+'%';
+      loss.style.right='auto';
+      loss.style.width=(cut*100)+'%';
+      bar.append(fill,loss);
+      const pct=document.createElement('span'),detail=document.createElement('em');
+      pct.className='pcts';
+      pct.textContent=fmt(transmission*100,1)+'%';
+      detail.textContent='−'+fmt(cut*100,1);
+      pct.append(detail);
+      row.append(nameWrap,bar,pct);
+      rows.append(row);
+    }
+    if(!r.mid.length){rows.textContent='当前源和样品之间没有参与计算的器件。';}
+    const baselineElements=elements.map(e=>({...e,dx:0,dz:0,...(e.type==='deflector'?{voltage_v:0}:{})}));const base=trace(positioned(baselineElements),false);const ref=base.countSurvive/base.N;const delta=(frac-ref)*100;
+    $('#baseline').textContent=Number.isFinite(ref)?fmt(ref*100,2)+'%':'—';$('#deltaRate').textContent=Number.isFinite(delta)?(delta>0.005?'+':'')+fmt(delta,2)+' 个百分点':'—';$('#deltaRate').style.color=delta<-.01?'#f2a981':delta>.01?'#6fe6c6':'#dceafd';
+    $('#hitCount').textContent=r.countSample+' / '+r.N;
+    $('#spanWidth').textContent=Number.isFinite(r.interdecile)?fmt(r.interdecile,3)+' mm (P90−P10)':'无到达粒子';
+    const expl=$('#interpret');
+    if(worst&&r.losses[worst.id]>0){const inc=r.mid.reduce((n,e)=>n+r.losses[e.id],0);const cond=inc?100*r.losses[worst.id]/inc:0;expl.textContent=worst.name+' 是当前最大的束流损失来源，贡献了全部拦截电子的 '+fmt(cond,1)+'%。选择该器件改变横向平移或通光孔径，可观察损失如何变化。';}
+    else expl.textContent='当前中间器件几乎没有造成遮挡。尝试增大光阑横向偏移、缩小孔径，或调节偏转器偏转角，观察传输变化。';
+    let warns=[];if(r.flags.misorder)warns.push('器件中心顺序已改变，追迹按实际 Z 位置分段。');if(r.flags.partialField||r.flags.partialAperture)warns.push('部分器件伸出源和样品面之间的范围，计算采用粒子实际经过的部分。');if(r.flags.srcAfter)warns.push('源前方的器件不会参与传输计算。');if(r.flags.sampleBefore)warns.push('样品面后方的器件不会参与传输计算。');
+    const warning=$('#geometryWarning');warning.className='warning'+(warns.length?' show':'');warning.textContent=warns.join(' ');
+  }
+  const intensityCanvas=$('#sampleIntensityCanvas'),intensityCtx=intensityCanvas.getContext('2d');
+  function currentIntensityView(){
+    const sample=elById('sample');
+    return intensityView??{center:0,span:sample?sample.width:1};
+  }
+  function drawSampleIntensity(){
+    const c=intensityCanvas,g=intensityCtx,rect=c.getBoundingClientRect(),w=rect.width,h=rect.height;
+    if(w<100||h<100)return;
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    const pw=Math.round(w*dpr),ph=Math.round(h*dpr);
+    if(c.width!==pw||c.height!==ph){c.width=pw;c.height=ph;}
+    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+    const r=latest,sample=elById('sample'),v=currentIntensityView();
+    if(document.activeElement!==$('#intensityCenter'))$('#intensityCenter').value=Number(v.center.toPrecision(12));
+    if(document.activeElement!==$('#intensitySpan'))$('#intensitySpan').value=Number(v.span.toPrecision(12));
+    if(!r||r.problem||!sample){$('#intensityStatus').textContent=r?.problem??'暂无样品数据';return;}
+    const left=64,right=w-15,stripY=12,stripH=34,top=64,bottom=h-25,plotW=right-left;
+    const low=v.center-v.span/2,high=v.center+v.span/2;
+    const n=Math.max(24,Math.min(480,Math.floor(plotW/2)));
+    const binWidth=v.span/n,counts=Array(n).fill(0);
+    let visible=0;
+    for(const beam of r.beams)for(const x of beam.passed){
+      if(x<r.sampleMin||x>r.sampleMax)continue;
+      const local=x-sample.dx;
+      if(local<low||local>high)continue;
+      counts[Math.min(n-1,Math.floor((local-low)/binWidth))]++;visible++;
+    }
+    const maxCount=Math.max(0,...counts),peak=r.N?100*maxCount/r.N/binWidth:0;
+    const px=x=>left+(x-low)/v.span*plotW;
+    g.fillStyle='#02060c';g.fillRect(left,stripY,plotW,stripH);
+    g.fillStyle='#101f30';g.fillRect(left,top,plotW,bottom-top);
+    const a=clamp(px(-sample.width/2),left,right),b=clamp(px(sample.width/2),left,right);
+    if(b>a){g.fillStyle='#3c7d811c';g.fillRect(a,top,b-a,bottom-top);}
+    for(let i=0;i<n;i++){
+      const q=maxCount?counts[i]/maxCount:0;
+      const x=left+i*plotW/n,bw=plotW/n;
+      const t=Math.pow(q,.65);
+      if(q>0){
+        g.fillStyle='rgb('+Math.round(255*t)+','+Math.round(255*t)+','+Math.round(235*t)+')';
+        g.fillRect(x,stripY,bw+.2,stripH);
+        g.fillStyle='#65e4d1';g.fillRect(x,bottom-q*(bottom-top),bw+.2,q*(bottom-top));
+      }
+    }
+    g.strokeStyle='#8bafbe';g.strokeRect(left,stripY,plotW,stripH);
+    g.beginPath();g.moveTo(left,top);g.lineTo(left,bottom);g.lineTo(right,bottom);g.stroke();
+    g.font='10px system-ui';g.fillStyle='#a8bbca';g.textBaseline='middle';g.textAlign='right';
+    g.fillText('亮度',left-6,stripY+stripH/2);
+    g.fillText('%/mm',left-6,top-12);
+    g.fillText(peak?peak.toExponential(2):'0',left-6,top);
+    g.fillText('0',left-6,bottom);
+    g.textAlign='center';g.textBaseline='top';
+    for(let i=0;i<=4;i++){
+      const val=low+v.span*i/4;
+      const label=Math.abs(val)<1e-10?'0':Number(val.toPrecision(5)).toString();
+      g.fillText(label,left+plotW*i/4,bottom+5);
+    }
+    g.textAlign='right';g.fillText('X (mm)',right,h-11);
+    $('#intensityStatus').textContent='样品接收 '+r.countSample+' / '+r.N+'（'+fmt(100*r.countSample/r.N,2)+'%） · 视野内 '+visible+' 个 · 分箱 '+distanceText(binWidth)+' · 峰值 '+(peak?peak.toExponential(3):'0')+' %/mm'+(visible?'':' · 当前视野内无粒子');
+  }
+  function updateIntensityView(center,span){
+    if(!Number.isFinite(center)||!Number.isFinite(span)||span<.000002||span>1e6)return;
+    intensityView={center,span};drawSampleIntensity();
+  }
+  $('#intensityCenter').addEventListener('change',()=>{const v=currentIntensityView();updateIntensityView($('#intensityCenter').valueAsNumber,v.span);$('#intensityCenter').value=currentIntensityView().center;});
+  $('#intensitySpan').addEventListener('change',()=>{const v=currentIntensityView();updateIntensityView(v.center,$('#intensitySpan').valueAsNumber);$('#intensitySpan').value=currentIntensityView().span;});
+  $('#intensityZoomIn').addEventListener('click',()=>{const v=currentIntensityView();updateIntensityView(v.center,Math.max(.000002,v.span/2));});
+  $('#intensityZoomOut').addEventListener('click',()=>{const v=currentIntensityView();updateIntensityView(v.center,Math.min(1e6,v.span*2));});
+  $('#intensityFit').addEventListener('click',()=>{intensityView=null;drawSampleIntensity();});
+  const canvas=$('#beamCanvas'),ctx=canvas.getContext('2d');
+  const colors={source:'#54dad6',aperture:'#eca16a',lens:'#7cafff',deflector:'#bba8ff',sample:'#49c6a9'};
+  function fitBounds(arr){
+    if(!arr.length)return {zMin:-9,zMax:242,xMin:-2.8,xMax:2.8};
+    const axialEdges=arr.flatMap(e=>[e.entrance,e.exit]);
+    const zMin=Math.min(...axialEdges)-9,zMax=Math.max(...axialEdges)+12;
+    let halfWidth=2.8;
+    for(const e of arr){
+      const outside=e.type==='source'?settings.beamPitch:e.type==='sample'?e.width/2:e.radius;
+      halfWidth=Math.max(halfWidth,...e.centers.map(x=>Math.abs(x)+outside+.6));
+    }
+    for(const {p} of latest.paths){
+      for(const point of p)halfWidth=Math.max(halfWidth,Math.abs(point[1])+.2,Math.abs(point[2]??point[1])+.2);
+    }
+    return {zMin,zMax,xMin:-halfWidth,xMax:halfWidth};
+  }
+  function axisTicks(min,max,count){
+    const rough=(max-min)/count;
+    const decade=10**Math.floor(Math.log10(rough));
+    const mult=[1,2,5,10].find(v=>v*decade>=rough);
+    const step=mult*decade,digits=Math.max(0,-Math.floor(Math.log10(step)));
+    const values=[];
+    for(let i=Math.ceil(min/step);i<=Math.floor(max/step);i++)values.push([i*step,fmt(i*step,digits)]);
+    return values;
+  }
+  function drawAxes(){
+    const {left,right,top,bottom,sx,sy,zMin,zMax,xMin,xMax}=scene;
+    ctx.lineWidth=1;
+    ctx.font='10px system-ui,sans-serif';
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    for(const [z,label] of axisTicks(zMin,zMax,Math.max(3,Math.floor((right-left)/82)))){
+      const col=sx(z);
+      ctx.strokeStyle='#203044';
+      ctx.beginPath();ctx.moveTo(col,top);ctx.lineTo(col,bottom);ctx.stroke();
+      ctx.fillStyle='#738da1';ctx.fillText(label,col,bottom+13);
+    }
+    ctx.textAlign='right';
+    for(const [x,label] of axisTicks(xMin,xMax,8)){
+      const row=sy(x);
+      ctx.strokeStyle=x===0?'#587486':'#1b3142';
+      if(x===0)ctx.setLineDash([7,5]);
+      ctx.beginPath();ctx.moveTo(left,row);ctx.lineTo(right,row);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle='#738da1';ctx.fillText(label,left-6,row);
+    }
+    ctx.fillStyle='#7e9cb2';ctx.font='11px system-ui';
+    ctx.textAlign='left';ctx.fillText('X (mm)',7,19);
+    ctx.textAlign='right';ctx.fillText('Z (mm)',right,bottom+32);
+  }
+  function plotRay(points,start=0){
+    const {sx,sy}=scene;
+    ctx.beginPath();
+    ctx.moveTo(sx(points[start][0]),sy(points[start][1]));
+    for(let i=start+1;i<points.length;i++){
+      const [z,x,control]=points[i];
+      if(control===undefined)ctx.lineTo(sx(z),sy(x));
+      else ctx.quadraticCurveTo(sx((points[i-1][0]+z)/2),sy(control),sx(z),sy(x));
+    }
+    ctx.stroke();
+  }
+  function drawPaths(){
+    const ends=[],crossingPaths=[];
+    let visible=0;
+    for(const path of latest.paths){
+      if(!settings.showBeams[path.beam])continue;
+      visible++;
+      const points=path.p;
+      ctx.strokeStyle=path.blocked?'#f0a05f':BEAM_COLORS[path.beam];
+      ctx.globalAlpha=path.blocked?.23:.30;
+      ctx.lineWidth=path.blocked?.85:1;
+      plotRay(points);
+      if(path.blocked||path.sampleMiss)ends.push({point:points.at(-1),color:path.sampleMiss?'#ff91a7b8':'#ffa65f91'});
+      if(path.markers)crossingPaths.push(path);
+    }
+    ctx.globalAlpha=1;
+    ctx.strokeStyle='#e9e47788';ctx.lineWidth=1.3;ctx.setLineDash([5,3]);
+    for(const {p,markers} of crossingPaths)plotRay(p,markers[0]);
+    ctx.setLineDash([]);
+    $('#rayStatus').textContent=latest.problem??(settings.beamCount+' 束 × '+latest.perBeam+' 粒子 · 显示 '+settings.showBeams.filter(Boolean).length+' 束 / '+visible+' 条轨迹');
+    return {ends,crossingPaths};
+  }
+  function drawHardware(e){
+    const {sx,sy,top,bottom}=scene;
+    const X=sx(e.az),col=colors[e.type],active=selected===e.id,rr=e.radius;
+    if(active){ctx.strokeStyle='#6ee0dc59';ctx.setLineDash([4,5]);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X,top);ctx.lineTo(X,bottom);ctx.stroke();ctx.setLineDash([]);}
+    if(e.type==='source'){
+      e.centers.forEach((center,i)=>{
+        if(!settings.showBeams[i])return;
+        const yy=sy(center);
+        ctx.fillStyle='#12353e';ctx.strokeStyle=BEAM_COLORS[i];ctx.lineWidth=2;
+        ctx.beginPath();ctx.arc(X,yy,6,0,Math.PI*2);ctx.fill();ctx.stroke();
+        ctx.fillStyle=BEAM_COLORS[i];ctx.beginPath();ctx.arc(X,yy,2.4,0,Math.PI*2);ctx.fill();
+        ctx.textAlign='right';ctx.font='bold 10px system-ui';ctx.fillText(BEAM_LABELS[i],X-9,yy);
+      });
+    }
+    if(e.type==='aperture'||e.type==='lens'){
+      const bw=e.type==='aperture'?9:13;
+      const thick=e.exit>e.entrance;
+      const left=thick?sx(e.entrance):X-bw/2,right=thick?sx(e.exit):X+bw/2,width=right-left;
+      const grad=ctx.createLinearGradient(left,0,right,0);
+      grad.addColorStop(0,col+'1c');grad.addColorStop(.5,col+(thick?'55':'99'));grad.addColorStop(1,col+'1c');
+      function drawWall(start,end){
+        if(end<=start)return;
+        ctx.fillStyle=grad;ctx.fillRect(left,start,width,end-start);
+        if(thick){
+          ctx.strokeStyle=col+'94';ctx.lineWidth=1;
+          ctx.beginPath();ctx.moveTo(left,start);ctx.lineTo(left,end);ctx.moveTo(right,start);ctx.lineTo(right,end);ctx.stroke();
+        }
+      }
+      let wallStart=top;
+      for(const center of e.centers.slice().reverse()){
+        const holeTop=sy(center+rr),holeBottom=sy(center-rr);
+        const wallEnd=clamp(holeTop,top,bottom);
+        drawWall(wallStart,wallEnd);
+        wallStart=clamp(holeBottom,top,bottom);
+        ctx.strokeStyle=col;ctx.lineWidth=active?2.3:1.2;
+        for(const edge of [holeTop,holeBottom]){
+          if(edge<top||edge>bottom)continue;
+          ctx.beginPath();ctx.moveTo(left,edge);ctx.lineTo(right,edge);ctx.stroke();
+        }
+        if(e.type==='lens'&&Math.abs(sy(center)-clamp(sy(center),top,bottom))<32){
+          ctx.strokeStyle='#a6cdff';ctx.beginPath();
+          ctx.ellipse(X,sy(center),9,Math.min(32,rr*scene.lateral),0,0,Math.PI*2);ctx.stroke();
+        }
+      }
+      drawWall(wallStart,bottom);
+    }
+    if(e.type==='deflector'){
+      const A=sx(e.entrance),B=sx(e.exit),u=sy(e.ax+rr),v=sy(e.ax-rr);
+      ctx.fillStyle='#a793f155';ctx.fillRect(A,u-7,B-A,7);ctx.fillRect(A,v,B-A,7);
+      ctx.strokeStyle=col;ctx.lineWidth=1.1;ctx.strokeRect(A,u-7,B-A,7);ctx.strokeRect(A,v,B-A,7);
+      ctx.setLineDash([4,3]);ctx.strokeStyle='#9580d866';ctx.strokeRect(A,u,B-A,v-u);ctx.setLineDash([]);
+      const angle=deflectionMrad(e);
+      if(Math.abs(angle)>=.005){ctx.fillStyle=col;ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText((angle>0?'+':'')+fmt(angle,2)+' mrad',X,Math.max(top+17,u-17));}
+    }
+    if(e.type==='sample'){
+      const upper=sy(e.ax+e.width/2),lower=sy(e.ax-e.width/2);
+      ctx.lineWidth=2;ctx.strokeStyle='#925769';
+      ctx.beginPath();ctx.moveTo(X,top);ctx.lineTo(X,bottom);ctx.stroke();
+      ctx.lineWidth=3;ctx.strokeStyle='#55d7b6';ctx.beginPath();ctx.moveTo(X,upper);ctx.lineTo(X,lower);ctx.stroke();
+    }
+  }
+  function draw(){
+    if(!latest)return;
+    const rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;
+    if(w<100||h<100)return;
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    const pxw=Math.round(w*dpr),pxh=Math.round(h*dpr);
+    if(canvas.width!==pxw||canvas.height!==pxh){canvas.width=pxw;canvas.height=pxh;}
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+    const arr=positioned().sort((a,b)=>a.az-b.az);
+    const full=fitBounds(arr);
+    const {zMin,zMax,xMin,xMax}=view??full;
+    const left=Math.min(61,w*.18),right=w-28,top=34,bottom=h-43;
+    const axial=(right-left)/(zMax-zMin),lateral=(bottom-top)/(xMax-xMin);
+    const sx=z=>left+(z-zMin)*axial,sy=x=>top+(xMax-x)*lateral;
+    const zAt=px=>zMin+(px-left)/axial,xAt=py=>xMax-(py-top)/lateral;
+    scene={sx,sy,zAt,xAt,axial,lateral,zMin,zMax,xMin,xMax,left,right,top,bottom,full};
+    drawAxes();
+
+    ctx.save();
+    ctx.beginPath();ctx.rect(left,top,right-left,bottom-top);ctx.clip();
+    const sample=arr.find(e=>e.type==='sample');
+    if(sample){
+      const upper=sy(sample.ax+sample.width/2),lower=sy(sample.ax-sample.width/2);
+      ctx.fillStyle='#34d4a414';ctx.fillRect(sx(sample.az)-9,upper,18,lower-upper);
+    }
+    const {ends,crossingPaths}=drawPaths();
+    arr.forEach(drawHardware);
+    for(const {point,color} of ends){
+      ctx.beginPath();ctx.arc(sx(point[0]),sy(point[1]),1.6,0,2*Math.PI);ctx.fillStyle=color;ctx.fill();
+    }
+    ctx.strokeStyle='#e9e477';ctx.lineWidth=1.4;
+    for(const {p,markers} of crossingPaths){
+      for(const index of markers){
+        const [z,x]=p[index];
+        ctx.beginPath();ctx.arc(sx(z),sy(x),3,0,2*Math.PI);ctx.stroke();
+      }
+    }
+    drawMeasurement();
+    if(dragging?.mode==='box'){
+      const {start,current}=dragging;
+      ctx.fillStyle='#53d8db22';ctx.strokeStyle='#53d8db';ctx.lineWidth=1;
+      ctx.fillRect(start.x,start.y,current.x-start.x,current.y-start.y);
+      ctx.strokeRect(start.x,start.y,current.x-start.x,current.y-start.y);
+    }
+    ctx.restore();
+
+    const labels=arr.map((e,index)=>({e,index}));
+    labels.sort((a,b)=>Number(a.e.id===selected)-Number(b.e.id===selected));
+    labels.forEach(({e,index})=>{
+      const X=sx(e.az),active=selected===e.id;
+      if(X<left||X>right)return;
+      const labelY=index%2===0?16:h-13;
+      ctx.font=(active?'bold ':'')+'10px system-ui';ctx.textAlign='center';
+      const tw=Math.min(ctx.measureText(e.name).width,right-left),txtX=clamp(X,left+tw/2,right-tw/2);
+      ctx.fillStyle=active?'#e7fffc':colors[e.type];ctx.fillText(e.name,txtX,labelY,right-left);
+      if(active){ctx.strokeStyle=colors[e.type];ctx.lineWidth=1.7;ctx.strokeRect(txtX-tw/2-5,labelY-10,tw+10,18);}
+    });
+  }
+  function distanceText(mm){
+    const m=Math.abs(mm);
+    const n=m>=1?mm:m>=.001?mm*1000:mm*1e6;
+    return Number(n.toPrecision(6))+' '+(m>=1?'mm':m>=.001?'μm':'nm');
+  }
+  function measuredPoint(p){return {z:scene.zAt(p.x),x:scene.xAt(p.y)};}
+  function clearMeasurement(){measurePoints=[];measurePreview=null;$('#measureReadout').textContent='';}
+  function drawMeasurement(){
+    if(!measurePoints.length)return;
+    const points=measurePoints.length===1&&measurePreview?[measurePoints[0],measurePreview]:measurePoints;
+    const {sx,sy}=scene;
+    ctx.save();ctx.strokeStyle='#ffe5a5';ctx.fillStyle='#ffe5a5';ctx.lineWidth=1.6;
+    if(points.length===2){
+      const [a,b]=points;
+      ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(sx(a.z),sy(a.x));ctx.lineTo(sx(b.z),sy(b.x));ctx.stroke();ctx.setLineDash([]);
+      const dz=b.z-a.z,dx=b.x-a.x;
+      const label='L '+distanceText(Math.hypot(dx,dz))+' | ΔZ '+distanceText(dz)+' | ΔX '+distanceText(dx);
+      $('#measureReadout').textContent=label;
+      ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+      const width=ctx.measureText(label).width+14;
+      const tx=clamp((sx(a.z)+sx(b.z))/2,scene.left+width/2,Math.max(scene.left+width/2,scene.right-width/2));
+      const ty=clamp((sy(a.x)+sy(b.x))/2-15,scene.top+12,scene.bottom-12);
+      ctx.fillStyle='#111b28';ctx.fillRect(tx-width/2,ty-10,width,20);ctx.fillStyle='#ffe5a5';ctx.fillText(label,tx,ty);
+    }else $('#measureReadout').textContent='A: Z '+distanceText(points[0].z)+'，X '+distanceText(points[0].x)+'；请选择 B 点';
+    points.forEach((p,i)=>{
+      const x=sx(p.z),y=sy(p.x);
+      ctx.beginPath();ctx.arc(x,y,4,0,2*Math.PI);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(x-8,y);ctx.lineTo(x+8,y);ctx.moveTo(x,y-8);ctx.lineTo(x,y+8);ctx.stroke();
+      ctx.font='bold 11px system-ui';ctx.textAlign='left';ctx.textBaseline='bottom';ctx.fillText(i?'B':'A',x+8,y-4);
+    });
+    ctx.restore();
+  }
+  $('#clearMeasure').addEventListener('click',()=>{clearMeasurement();draw();});
+  function coord(ev){
+    const rect=canvas.getBoundingClientRect();
+    return {x:ev.clientX-rect.left,y:ev.clientY-rect.top};
+  }
+  function isInPlot(point){
+    return point.x>=scene.left&&point.x<=scene.right&&point.y>=scene.top&&point.y<=scene.bottom;
+  }
+  function setViewMode(mode){
+    viewMode=mode;
+    measurePreview=null;
+    canvas.dataset.mode=mode;
+    const hints={
+      edit:'点击器件选中，拖动改变 X / Z 偏移。滚轮可缩放。',
+      box:'拖出矩形以放大其中的 X / Z 区域。',
+      pan:'拖动画布可移动视野。',
+      measure:'依次点击 A、B 两点测距；再次点击开始新测量。滚轮可缩放，测量点保持实际坐标。'
+    };
+    $('#viewHint').textContent=hints[mode];
+    if(latest)draw();
+    document.querySelectorAll('[data-view-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.viewMode===mode));
+  }
+  document.querySelectorAll('[data-view-mode]').forEach(b=>b.addEventListener('click',()=>setViewMode(b.dataset.viewMode)));
+  $('#fitView').addEventListener('click',()=>{view=null;draw();});
+  canvas.addEventListener('pointerdown',ev=>{
+    if(!scene||dragging||ev.button!==0)return;
+    const start=coord(ev);
+    if(!isInPlot(start))return;
+    if(viewMode==='measure'){
+      if(measurePoints.length===2)clearMeasurement();
+      measurePoints.push(measuredPoint(start));measurePreview=null;draw();ev.preventDefault();return;
+    }
+    if(viewMode==='edit'){
+      const nearest=positioned().map(e=>({e,distance:Math.abs(scene.sx(e.az)-start.x)})).sort((a,b)=>
+        a.distance-b.distance||Number(b.e.id===selected)-Number(a.e.id===selected)
+        ||Math.abs(scene.sy(a.e.ax)-start.y)-Math.abs(scene.sy(b.e.ax)-start.y))[0];
+      if(!nearest||nearest.distance>17)return;
+      const e=nearest.e;
+      selected=e.id;
+      dragging={mode:'edit',id:e.id,start,transform:scene,origX:e.ax,origZ:e.dz,pointerId:ev.pointerId};
+      updateListData();renderSelected();
+    }else{
+      dragging={mode:viewMode,start,current:start,transform:scene,pointerId:ev.pointerId};
+    }
+    canvas.setPointerCapture(ev.pointerId);
+    draw();
+  });
+  canvas.addEventListener('pointermove',ev=>{
+    if(!dragging&&viewMode==='measure'&&scene&&measurePoints.length===1){
+      const p=coord(ev);measurePreview=isInPlot(p)?measuredPoint(p):null;draw();return;
+    }
+    if(!dragging||dragging.pointerId!==ev.pointerId)return;
+    const p=coord(ev),d=dragging,t=d.transform;
+    if(d.mode==='edit'){
+      const e=elById(d.id);
+      e.dx=clamp(Math.round((d.origX+(d.start.y-p.y)/t.lateral)*20)/20,X_MIN,X_MAX);
+      e.dz=clamp(Math.round((d.origZ+(p.x-d.start.x)/t.axial)*2)/2,DZ_MIN,DZ_MAX);
+      refresh();
+    }else if(d.mode==='pan'){
+      const zShift=(d.start.x-p.x)/t.axial,xShift=(p.y-d.start.y)/t.lateral;
+      view={zMin:t.zMin+zShift,zMax:t.zMax+zShift,xMin:t.xMin+xShift,xMax:t.xMax+xShift};
+      draw();
+    }else{
+      d.current={x:clamp(p.x,t.left,t.right),y:clamp(p.y,t.top,t.bottom)};
+      draw();
+    }
+  });
+  function endDrag(ev){
+    if(!dragging||dragging.pointerId!==ev.pointerId)return;
+    const {mode,start,current,transform:t}=dragging;
+    dragging=null;
+    if(mode==='edit'){updateListData();renderSelected();}
+    if(mode==='box'&&ev.type==='pointerup'&&Math.abs(current.x-start.x)>=8&&Math.abs(current.y-start.y)>=8){
+      const zMin=t.zAt(Math.min(start.x,current.x)),zMax=t.zAt(Math.max(start.x,current.x));
+      const xMin=t.xAt(Math.max(start.y,current.y)),xMax=t.xAt(Math.min(start.y,current.y));
+      if(zMax-zMin>=.0001&&xMax-xMin>=.00001)view={zMin,zMax,xMin,xMax};
+    }
+    draw();
+  }
+  canvas.addEventListener('pointerleave',()=>{if(measurePreview){measurePreview=null;draw();}});
+  canvas.addEventListener('pointerup',endDrag);
+  canvas.addEventListener('pointercancel',endDrag);
+  canvas.addEventListener('lostpointercapture',endDrag);
+  canvas.addEventListener('wheel',ev=>{
+    const p=coord(ev);
+    if(!scene||dragging||!isInPlot(p)||ev.deltaY===0)return;
+    ev.preventDefault();
+    const factor=ev.deltaY<0?.8:1.25;
+    const {zMin,zMax,xMin,xMax,full}=scene;
+    const zSpan=(zMax-zMin)*factor,xSpan=(xMax-xMin)*factor;
+    if(zSpan<.0001||xSpan<.00001)return;
+    if(factor>1&&zSpan>=full.zMax-full.zMin&&xSpan>=full.xMax-full.xMin){view=null;draw();return;}
+    const z=scene.zAt(p.x),x=scene.xAt(p.y);
+    view={zMin:z+(zMin-z)*factor,zMax:z+(zMax-z)*factor,xMin:x+(xMin-x)*factor,xMax:x+(xMax-x)*factor};
+    draw();
+  },{passive:false});
+  function saveConfig(){
+    const savedElements=elements.map(e=>e.type==='deflector'?{...e,angle_mrad:deflectionMrad(e)}:e);
+    const payload={format:'sem-beamline-2d',version:6,savedAt:new Date().toISOString(),settings,elements:savedElements,selected,customCounter};
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob);
+    const anchor=document.createElement('a');anchor.href=url;anchor.download='SEM_'+settings.beamCount+'束配置_'+new Date().toISOString().slice(0,19).replace(/[T:]/g,'-')+'.json';document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  }
+  async function loadConfig(file){
+    try{
+      if(!file)return;
+      if(file.size>1024*1024)throw Error('配置文件超过 1 MB');
+      const data=JSON.parse(await file.text());
+      if(data.format!=='sem-beamline-2d'||!Array.isArray(data.elements)||data.elements.length>80)throw Error('文件格式不正确');
+      const legacyNames=data.version==null||data.version<3;
+      const allowed=['source','sample','aperture','lens','deflector'],ids=new Set(),decoded=[];
+      const within=(v,min,max,name)=>{if(typeof v!=='number'||!Number.isFinite(v)||v<min||v>max)throw Error(name+' 参数超出范围');return v;};
+      for(const e of data.elements){
+        if(!e||typeof e.id!=='string'||!e.id||ids.has(e.id)||!allowed.includes(e.type))throw Error('存在无效或重复的组件');
+        if((e.type==='source')!==(e.id==='src')||(e.type==='sample')!==(e.id==='sample'))throw Error('电子源或样品面的标识无效');
+        ids.add(e.id);
+        const v={id:e.id,name:String(e.name||e.id).slice(0,60),type:e.type,z:within(e.z,Z_MIN,Z_MAX,'轴向位置'),dx:within(e.dx,X_MIN,X_MAX,'横向偏移'),dz:within(e.dz,DZ_MIN,DZ_MAX,'轴向偏移')};
+        if(['aperture','lens','deflector'].includes(e.type))v.diameter=within(e.diameter,DIAMETER_MIN,DIAMETER_MAX,'孔径');
+        if(e.type==='aperture'||e.type==='lens'){
+          const mode=e.channels??1;
+          if(![1,3,'array'].includes(mode))throw Error('器件孔型无效');
+          const legacyLens=(data.version??0)<5&&e.type==='lens'&&(e.id==='cl'||e.id==='ol');
+          v.channels=legacyLens||hasHoleArray(e)?'array':1;
+        }
+        if(e.type==='aperture'){
+          v.thickness=within(e.thickness??0,0,APERTURE_MAX_THICKNESS,'光阑高度');
+          if(legacyNames&&v.id==='oa'&&v.name==='物镜光阑')v.name='PL 光阑';
+        }
+        if(e.type==='lens'){
+          v.f=within(e.f,FOCAL_MIN,FOCAL_MAX,'焦距');
+          if(legacyNames&&v.id==='ol'&&v.name==='物镜 OL')v.name='投影镜 PL';
+        }
+        if(e.type==='deflector'){
+          v.length=within(e.length,2,DEFLECTOR_MAX_LENGTH,'长度');
+          if(data.version>=6){
+            v.sensitivity_mrad_per_v=within(e.sensitivity_mrad_per_v,0,Infinity,'偏转能力');
+            v.voltage_limit_v=within(e.voltage_limit_v,0,Infinity,'电压上限');
+            if(!Number.isFinite(v.sensitivity_mrad_per_v*v.voltage_limit_v))throw Error('偏转能力与电压上限的乘积超出范围');
+            v.voltage_v=within(e.voltage_v,-v.voltage_limit_v,v.voltage_limit_v,'工作电压');
+          }else{
+            Object.assign(v,DEFAULT_DEFLECTOR_DRIVE);
+            const angle=data.version>=4
+              ?within(e.angle_mrad,-DEFLECTION_LIMIT_MRAD,DEFLECTION_LIMIT_MRAD,'偏转角')
+              :within(e.angle,-DEFLECTION_LIMIT_DEG,DEFLECTION_LIMIT_DEG,'偏转角')*MRAD_PER_DEGREE;
+            v.voltage_v=angle/v.sensitivity_mrad_per_v;
+          }
+        }
+        if(e.type==='sample')v.width=within(e.width,.1,15,'样品窗口');
+        decoded.push(v);
+      }
+      const a=data.settings||{};
+      const beamCount=within(a.beamCount??DEFAULT_SETTINGS.beamCount,1,MAX_BEAM_COUNT,'电子束数量');
+      if(!Number.isInteger(beamCount))throw Error('电子束数量必须为整数');
+      const showBeams=a.showBeams??Array(beamCount).fill(true);
+      if(!Array.isArray(showBeams)||showBeams.length!==beamCount||!showBeams.every(v=>typeof v==='boolean'))throw Error('束显示开关无效');
+      const allowCrossHole=a.allowCrossHole??DEFAULT_SETTINGS.allowCrossHole;
+      if(typeof allowCrossHole!=='boolean')throw Error('跨孔追迹开关无效');
+      const next={beamCount,fwhm:within(a.fwhm,FWHM_MIN_UM/UM_PER_MM,FWHM_LEGACY_MAX_MM,'束宽'),beamPitch:within(a.beamPitch,.1,2.5,'束间距'),divergence:within(a.divergence,0,40,'发散角'),particles:within(a.particles,500,3000,'粒子数'),showBeams,allowCrossHole};
+      elements=decoded;settings=next;customCounter=Math.max(Number.isInteger(data.customCounter)?data.customCounter:0,...decoded.map(e=>/^custom(\d+)$/.test(e.id)?Number(e.id.slice(6)):0));selected=ids.has(data.selected)?data.selected:decoded[0]?.id??null;view=null;clearMeasurement();intensityView=null;resetProfile();renderAll(true);
+    }catch(e){alert('加载配置失败：'+e.message);}finally{$('#configFile').value='';}
+  }
+  $('#saveBtn').addEventListener('click',saveConfig);
+  $('#loadBtn').addEventListener('click',()=>$('#configFile').click());
+  $('#configFile').addEventListener('change',ev=>loadConfig(ev.target.files[0]));
+  $('#crossHoleMode').addEventListener('change',ev=>{
+    settings.allowCrossHole=ev.target.checked;
+    refresh();
+  });
+  $('#resetBtn').addEventListener('click',reset);$('#zeroBtn').addEventListener('click',resetOffsets);
+  document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>addElement(b.dataset.add)));
+  $('#removeBtn').addEventListener('click',removeElement);
+  let rez=null;
+  const resize=new ResizeObserver(()=>{
+    if(rez)cancelAnimationFrame(rez);
+    rez=requestAnimationFrame(()=>{draw();drawSampleProfile();drawSampleIntensity();});
+  });
+  resize.observe(canvas);
+  resize.observe(profileCanvas);
+  resize.observe(intensityCanvas);
+  renderAll(true);
+})();
+</script>
+</body>
+</html>
